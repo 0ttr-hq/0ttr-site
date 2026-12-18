@@ -183,7 +183,7 @@ h1 {
 .hero-visual img {
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 1200 / 630;
   object-fit: cover;
 }
 
@@ -334,12 +334,10 @@ h2 {
 
 .dot-coral {
   background: var(--coral);
-  box-shadow: 0 0 10px rgba(255, 107, 138, 0.55);
 }
 
 .dot-cyan {
   background: var(--cyan);
-  box-shadow: 0 0 10px rgba(59, 226, 224, 0.5);
 }
 
 .origin p {
@@ -353,21 +351,14 @@ h2 {
   margin: 0;
 }
 
-.email-link {
+.email-placeholder {
   display: inline-block;
   font-family: var(--font-mono);
   font-size: clamp(1.15rem, 3.5vw, 1.45rem);
   font-weight: 600;
   color: var(--ink);
-  text-decoration: none;
   padding-bottom: 0.15rem;
   border-bottom: 2px solid var(--coral);
-  transition: color 140ms ease, border-color 140ms ease;
-}
-
-.email-link:hover {
-  color: var(--cyan);
-  border-color: var(--cyan);
 }
 
 .muted {
