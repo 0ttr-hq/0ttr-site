@@ -351,14 +351,21 @@ h2 {
   margin: 0;
 }
 
-.email-placeholder {
+.email-link {
   display: inline-block;
   font-family: var(--font-mono);
   font-size: clamp(1.15rem, 3.5vw, 1.45rem);
   font-weight: 600;
   color: var(--ink);
+  text-decoration: none;
   padding-bottom: 0.15rem;
   border-bottom: 2px solid var(--coral);
+  transition: color 140ms ease, border-color 140ms ease;
+}
+
+.email-link:hover {
+  color: var(--cyan);
+  border-color: var(--cyan);
 }
 
 .muted {
