@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>0ttr news</title>
+  <link href="https://0ttr.com/news/"/>
+  <link rel="self" href="https://0ttr.com/news/feed.xml"/>
+  <id>https://0ttr.com/news/</id>
+  <updated>2026-12-20T08:48:07Z</updated>
+  <entry>
+    <title>Show HN: I&#x27;m 80 and built a wisdom playground with AI</title>
+    <link href="https://wisdomtable.ai/"/>
+    <id>tag:0ttr.com,2026:hn-50927560</id>
+    <updated>2026-12-20T00:00:00Z</updated>
+    <summary>Coding agents via wisdomtable.ai. Discussion: https://news.ycombinator.com/item?id=50927560</summary>
+  </entry>
+  <entry>
+    <title>Brazil&#x27;s Nubank will provide an MCP server for AI agents</title>
+    <link href="https://nu-mcp.nubank.com.br/?lang=en"/>
+    <id>tag:0ttr.com,2026:hn-50899739</id>
+    <updated>2026-12-20T00:00:00Z</updated>
+    <summary>AI agents via nu-mcp.nubank.com.br. Discussion: https://news.ycombinator.com/item?id=50899739</summary>
+  </entry>
+  <entry>
+    <title>AI Hulud: A Live Malicious Campaign Targeting AI Agents Is Spreading</title>
+    <link href="https://www.air.security/blog-posts/ai-hulud"/>
+    <id>tag:0ttr.com,2026:hn-50879674</id>
+    <updated>2026-12-20T00:00:00Z</updated>
+    <summary>AI agents via air.security. Discussion: https://news.ycombinator.com/item?id=50879674</summary>
+  </entry>
+  <entry>
+    <title>Show HN: 99% compatible MIT-licensed cleanroom implementation of Apple IIe ROM</title>
+    <link href="https://openii.gs/"/>
+    <id>tag:0ttr.com,2026:hn-50936289</id>
+    <updated>2026-12-20T00:00:00Z</updated>
+    <summary>Coding agents via openii.gs. Discussion: https://news.ycombinator.com/item?id=50936289</summary>
+  </entry>
+</feed>

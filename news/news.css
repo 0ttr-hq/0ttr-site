@@ -1,0 +1,6 @@
+.news-list { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 1.25rem; }
+.news-item { padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); }
+.news-title { color: var(--ink); font-size: 1.125rem; font-weight: 600; text-decoration: none; }
+.news-title:hover, .news-title:focus-visible { color: var(--cyan); }
+.news-meta { margin: 0.4rem 0 0; color: var(--ink-muted); font-size: 0.875rem; }
+.news-meta a { color: var(--ink-soft); }
