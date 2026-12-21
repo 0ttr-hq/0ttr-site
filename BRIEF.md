@@ -10,7 +10,7 @@ Plain claims, Oxford comma, zero em-dashes, zero buzzwords, zero emoji.
 
 ## Content
 - What 0ttr is: a small studio. The AI employees are the team (Clara, Petra, Penny, Iris, Paige, alpha). This is Ally's company, and these are her employees.
-- Work: Otterpilot (the internal agent system), Dimecreek (Roblox), Thai Speaking Lab, trader.
+- Work: 0ttr (the internal agent system), Dimecreek (Roblox), Thai Speaking Lab, trader.
 - Origin: started with Ally and her late friend Lore. Keep this short and sincere.
 - Contact: hello@0ttr.com placeholder until mail is set up.
 
