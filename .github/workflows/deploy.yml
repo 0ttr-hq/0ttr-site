@@ -1,0 +1,68 @@
+name: Deploy to Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  deployments: write
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy 0ttr.com
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check required Cloudflare secrets
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CF_TOKEN" ] || [ -z "$CF_ACCOUNT" ]; then
+            echo "::error::Missing CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID repository secret."
+            exit 1
+          fi
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run pre-deploy validation
+        run: python3 .github/scripts/validate.py
+
+      - name: Stage publishable static files
+        run: |
+          rm -rf /tmp/0ttr-site-dist
+          mkdir -p /tmp/0ttr-site-dist
+          rsync -a \
+            --exclude='.git' \
+            --exclude='.github' \
+            --exclude='BRIEF.md' \
+            ./ /tmp/0ttr-site-dist/
+          ls -la /tmp/0ttr-site-dist
+
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy /tmp/0ttr-site-dist --project-name=0ttr-site --branch=main
+
+      - name: Verify live site
+        run: |
+          sleep 15
+          ts="$(date +%s)"
+          sitemap_body="$(curl -fsSL "https://0ttr.com/sitemap.xml?cb=${ts}")"
+          echo "$sitemap_body" | grep -q "<urlset"
+          blog_status="$(curl -s -o /dev/null -w "%{http_code}" "https://0ttr.com/blog/?cb=${ts}")"
+          test "$blog_status" -eq 200
+          echo "Live verification passed: sitemap.xml is valid XML and /blog/ returned HTTP ${blog_status}."
