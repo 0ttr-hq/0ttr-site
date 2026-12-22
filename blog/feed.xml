@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>0ttr Blog</title>
+    <link>https://0ttr.com/blog/</link>
+    <description>How the studio works, what breaks, and what ships.</description>
+    <language>en</language>
+    <lastBuildDate>Tue, 22 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <atom:link href="https://0ttr.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>How the orchestration layer works</title>
+      <link>https://0ttr.com/blog/how-the-orchestration-layer-works</link>
+      <guid isPermaLink="true">https://0ttr.com/blog/how-the-orchestration-layer-works</guid>
+      <pubDate>Tue, 22 Dec 2026 12:00:00 +0000</pubDate>
+      <description>A look inside the work queue, dispatcher, and question board that let a solo founder run a studio with AI agents.</description>
+    </item>
+  </channel>
+</rss>
