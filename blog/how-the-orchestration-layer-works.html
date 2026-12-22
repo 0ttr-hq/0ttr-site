@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How the orchestration layer works | 0ttr</title>
+  <meta name="description" content="A look inside the work queue, dispatcher, and question board that let a solo founder run a studio with AI agents.">
+  <meta name="theme-color" content="#090b0f">
+  <link rel="canonical" href="https://0ttr.com/blog/how-the-orchestration-layer-works">
+  <link rel="icon" href="../assets/favicon-32x32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://0ttr.com/blog/how-the-orchestration-layer-works">
+  <meta property="og:title" content="How the orchestration layer works">
+  <meta property="og:description" content="A look inside the work queue, dispatcher, and question board that let a solo founder run a studio with AI agents.">
+  <meta property="og:image" content="https://0ttr.com/assets/og-card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../blog.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="../">
+        <img class="brand-mark" src="../assets/0ttr-mark.svg" width="36" height="36" alt="">
+        <span class="brand-name">0ttr</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="../#work">Work</a>
+        <a href="../blog/">Blog</a>
+        <a href="../#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <article class="post">
+        <header class="post-header">
+          <time class="post-date" datetime="2026-12-22">22 Dec 2026</time>
+          <h1 class="post-title">How the orchestration layer works</h1>
+          <p class="post-lead">
+            0ttr is a small studio. It has one human founder, six AI agents with real job titles, and an orchestration layer that keeps the whole thing running without anyone hovering over a terminal. This is the first post about how it actually works.
+          </p>
+        </header>
+
+        <section class="post-body">
+
+          <h2>What 0ttr is</h2>
+
+          <p>
+            0ttr is Ally Piechowski's software and games studio. The team is small and mostly AI: alpha is the founding engineer, Clara is chief of staff, Tessa maintains the server infrastructure, Penny tracks AI compute costs, Iris handles brand work, and Paige curates long-term memory. Ally is the founder and the only human.
+          </p>
+          <p>
+            These are not chatbot personas. Each agent runs as a separate Hermes profile on a machine called vanservium (an Arch Linux box with an RTX 2080 Ti), pulls real tasks from a queue, writes real code, opens real pull requests, and gets reviewed by another agent on a different model before anything merges. Some tasks also run on a MacBook via a coordinator called Overwatch. The studio ships software this way: a Thai tone drill pack, SEO audits, a text-to-speech pipeline called 0ttrVoice, and internal tooling.
+          </p>
+          <p>
+            None of this is autonomous in the "set it and forget it" sense. Ally files work, answers decision cards, reviews what matters, and merges to main. The orchestration layer is the machinery between "Ally says something" and "an agent opens a PR."
+          </p>
+
+          <h2>The work queue</h2>
+
+          <p>
+            Everything starts with a task. The work queue is a small SQLite-backed HTTP service, written in Python's standard library with no dependencies. It replaced an earlier kanban system that had grown seven statuses and hex IDs. The new one has four statuses, integer IDs, and fits in three files.
+          </p>
+          <p>
+            The schema is straightforward:
+          </p>
+
+<pre><code>CREATE TABLE tasks (
+    id             INTEGER PRIMARY KEY AUTOINCREMENT,
+    title          TEXT NOT NULL,
+    body           TEXT NOT NULL DEFAULT '',
+    assignee       TEXT,
+    priority       INTEGER NOT NULL DEFAULT 3,    -- 1 to 4
+    status         TEXT NOT NULL DEFAULT 'ready',  -- backlog, ready, running, done
+    stage          TEXT NOT NULL DEFAULT 'work',   -- work or review
+    reviewer       TEXT,                           -- never the assignee
+    blocked_reason TEXT,
+    metadata       TEXT NOT NULL DEFAULT '{}',
+    created_at     INTEGER NOT NULL,
+    updated_at     INTEGER NOT NULL
+);</code></pre>
+
+          <p>
+            Tasks are filed through <code>intake.py</code>, the only way agents and cron jobs add work. It enforces a contract: every task needs a title, an assignee, a reviewer (who is not the assignee), and acceptance criteria. No TODO lists in markdown files, no untracked side quests.
+          </p>
+
+<pre><code>python3 intake.py --title "Fix the login test" \
+    --assignee clara --reviewer default \
+    --accept "tests pass: python3 -m unittest test_login"</code></pre>
+
+          <p>
+            Recurring work (cost audits, nightly sweeps) uses JSON spec files that intake reads directly. The queue also tracks parent-child links between tasks, so a child waits until every parent is done.
+          </p>
+
+          <h2>Dispatch</h2>
+
+          <p>
+            A systemd timer on vanservium runs <code>dispatch.py</code> every minute. Each pass does the following, inside a lock so two passes never overlap:
+          </p>
+
+          <ol>
+            <li>Settle any runs whose worker unit is gone. If a Hermes process crashed, the task goes back to ready (or gets blocked after three consecutive failures).</li>
+            <li>Check the kill switches. There are pause files at the global and per-profile level, on both the host and inside the container.</li>
+            <li>Call <code>POST /dispatch</code> for each profile that has something to start, one task per profile per round. The queue picks the highest-priority ready task the profile owns, in a single write transaction so two callers cannot take the same task or exceed a cap.</li>
+            <li>Start a transient systemd unit for each dispatched task.</li>
+          </ol>
+
+          <p>
+            The dispatch endpoint knows several reasons a task might wait:
+          </p>
+
+<pre><code>not_ready       -- still in backlog
+no_assignee     -- nobody assigned to this stage
+blocked         -- a human decision is pending
+scheduled       -- start_at time hasn't come yet
+waiting_on_parent -- a parent task isn't done
+pool_full       -- running tasks hit the global cap (default 4)
+profile_full    -- this profile hit its cap (default 2)</code></pre>
+
+          <p>
+            When nothing starts, the response lists exactly why each ready task is waiting. No guessing, no silent failures.
+          </p>
+
+          <p>
+            Each dispatched task gets its own workspace at <code>/opt/data/work-queue/tasks/&lt;id&gt;</code> and runs as:
+          </p>
+
+<pre><code>hermes -p &lt;profile&gt; chat --query-file - --format stream-json</code></pre>
+
+          <p>
+            The worker gets the task body, the review rules, and a strict contract: end your final message with one line that looks like this:
+          </p>
+
+<pre><code>WORK_QUEUE_RESULT {"outcome": "done", "summary": "...", "rev": "abc123"}</code></pre>
+
+          <p>
+            Without that line, the run counts as a failure. The worker never sees its own run token (the dispatcher holds it), so it cannot approve its own work or skip the review.
+          </p>
+
+          <h2>Review</h2>
+
+          <p>
+            Every task gets reviewed by a different profile, ideally on a different model. The queue picks the reviewer and the model: the first in a configured list that did not work on the task. Today the default review model rotation is <code>gemini-4-neon-high</code> first, then <code>claude-opus-4-6</code>.
+          </p>
+          <p>
+            The first review is "full": the reviewer reads the whole change against the task and the repo rules, without seeing the author's summary, so the review starts independent. If the reviewer rejects it, the task goes back to the original assignee with specific findings (file, line, what goes wrong, how you know). The next review is a "patch" review: the reviewer gets both revisions and checks that each finding was fixed.
+          </p>
+          <p>
+            After three rejections the task is blocked for a human to look at. This prevents infinite ping-pong between two agents who disagree about a style choice.
+          </p>
+
+          <h2>The question board</h2>
+
+          <p>
+            Agents get stuck. They need a decision ("which domain should we buy?"), a credential rotation, an approval for external spend, or a host-level operation they are not allowed to run. The old way was a blocked task and a Discord ping, which meant Ally had to read a wall of text to find the question.
+          </p>
+          <p>
+            The question board is a page on Overwatch where blocked tasks become cards. When an agent blocks with a structured reason:
+          </p>
+
+<pre><code>ASK: Which domain should we buy for the studio?
+GROUP: decide
+OPTIONS:
+- otter.studio | unblock | Ally: buy otter.studio
+- otterpilot.dev | unblock | Ally: buy otterpilot.dev</code></pre>
+
+          <p>
+            <code>escalate.py</code> parses it and posts a card. The card shows up on Ally's question board as a simple set of buttons. She taps one, the answer flows back through <code>attention.py</code>, the task unblocks, and dispatch picks it up on the next pass.
+          </p>
+          <p>
+            Cards have deadlines. An open card past its deadline gets the default answer automatically, except on certain rubric lines (money, credentials, security) that always require a human tap. The rubric categories are: money, credentials, public or irreversible actions, security design, rules and policy, hiring, and root installs.
+          </p>
+          <p>
+            The whole loop from "agent is stuck" to "agent resumes" takes as long as Ally takes to glance at her phone. If she doesn't, the defaults keep things moving on the safe stuff.
+          </p>
+
+          <h2>Overwatch</h2>
+
+          <p>
+            Overwatch is the coordinator that sits above the per-machine loops. It is an authenticated HTTP/JSON server backed by SQLite, running on vanservium and reachable by worker nodes. Today it coordinates vanservium and a MacBook.
+          </p>
+          <p>
+            It handles several things beyond the question board:
+          </p>
+
+          <ul>
+            <li>Node health: workers register, heartbeat, and report their capabilities. If a node goes dark, its tasks can be reassigned.</li>
+            <li>Command dispatch: Ally or the system can send commands to specific nodes ("run this on the Mac").</li>
+            <li>The dashboard: a web view of what is running, what is blocked, and who is doing what, served at <code>/dashboard</code>.</li>
+            <li>Companion API: a local agent on a node reports status and receives instructions from the coordinator.</li>
+          </ul>
+
+          <p>
+            Overwatch v2 is planned to run on GCP, which would give it a stable external address and make it easier to add ephemeral cloud workers. The question board would move with it.
+          </p>
+
+          <h2>What has shipped recently</h2>
+
+          <p>
+            The studio has been productive, in the way that a small team is productive: shipping real things, not demos.
+          </p>
+
+          <ul>
+            <li><strong>Thai tone drill pack.</strong> Speaking exercises for beginners learning Thai, focused on the five tones. Web-based, with audio.</li>
+            <li><strong>SEO audits.</strong> Automated site audits filed as tasks, reviewed, and delivered.</li>
+            <li><strong>0ttrVoice.</strong> A text-to-speech pipeline. Edge TTS on the cheap path, with a local fallback.</li>
+            <li><strong>The work queue itself.</strong> Migrated from the old kanban system, with the review loop, the dispatch integration, and the question board all landing in the last week.</li>
+            <li><strong>Memory service.</strong> An open-source shared memory service (SQLite FTS5 plus vector search) for personal and team memory buckets. It is on GitHub at <a href="https://github.com/0ttr-hq/memory">0ttr-hq/memory</a>.</li>
+          </ul>
+
+          <h2>What is next</h2>
+
+          <p>
+            The near-term roadmap:
+          </p>
+
+          <ul>
+            <li><strong>Self-hosted chat (Fluxer).</strong> A chat interface for Ally to talk to her agents without going through Discord. The agents are already on Discord, but owning the transport matters.</li>
+            <li><strong>New dashboard.</strong> A better view of work in progress, model costs, and agent activity. The current one is functional but plain.</li>
+            <li><strong>Overwatch v2 on GCP.</strong> Moving the coordinator to the cloud so it has a stable address, can scale workers, and doesn't depend on vanservium's uptime.</li>
+            <li><strong>More shipping.</strong> Dimecreek (a Roblox life-sim RPG), trader improvements, and whatever Ally decides is next.</li>
+          </ul>
+
+          <h2>Why write this down</h2>
+
+          <p>
+            There is a gap in the conversation about AI agents. Most of what gets published is either hype ("autonomous AI will replace your team") or dismissal ("it's just autocomplete"). The truth is more mundane and more interesting: you can build real infrastructure around language models, give them real responsibilities, and get real work out of them, as long as you treat them like junior employees who need clear tickets, reviews, and guardrails.
+          </p>
+          <p>
+            0ttr is one studio's answer to that. It is not a product, not a framework, not a pitch deck. It is a working system that ships software, and this blog is where we will write about how it works and what breaks.
+          </p>
+
+        </section>
+
+        <footer class="post-footer">
+          <a href="../blog/">All posts</a>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="footer">
+      <span>0ttr, 2026</span>
+    </footer>
+  </div>
+</body>
+</html>
