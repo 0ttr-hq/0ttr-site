@@ -8,7 +8,7 @@ import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
-import { execFileSync } from "node:child_process";
+import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -93,6 +93,17 @@ function discoverRoutes() {
   return routes;
 }
 
+function runLighthouse(args) {
+  return new Promise((resolve, reject) => {
+    const child = spawn("lighthouse", args, { stdio: "inherit" });
+    child.on("error", reject);
+    child.on("close", (code) => {
+      if (code === 0) resolve();
+      else reject(new Error(`lighthouse exited with code ${code}`));
+    });
+  });
+}
+
 async function main() {
   const { server, port } = await startServer();
   const routes = discoverRoutes();
@@ -105,18 +116,14 @@ async function main() {
       const url = `http://127.0.0.1:${port}${route}`;
       const outPath = path.join(tmpDir, `${route.replace(/[^a-z0-9]+/gi, "_")}.json`);
       console.log(`Auditing ${route} ...`);
-      execFileSync(
-        "lighthouse",
-        [
-          url,
-          "--chrome-flags=--headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage",
-          "--only-categories=performance,accessibility,best-practices,seo",
-          "--output=json",
-          `--output-path=${outPath}`,
-          "--quiet",
-        ],
-        { stdio: "inherit" }
-      );
+      await runLighthouse([
+        url,
+        "--chrome-flags=--headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage",
+        "--only-categories=performance,accessibility,best-practices,seo",
+        "--output=json",
+        `--output-path=${outPath}`,
+        "--quiet",
+      ]);
 
       const report = JSON.parse(fs.readFileSync(outPath, "utf-8"));
       const scores = {};
