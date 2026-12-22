@@ -26,6 +26,18 @@
   <link rel="alternate" type="application/rss+xml" title="0ttr Blog" href="https://0ttr.com/blog/feed.xml">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../blog.css">
+
+  <!-- BreadcrumbList JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://0ttr.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://0ttr.com/blog/" }
+    ]
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -52,9 +64,19 @@
         <ul class="post-list">
           <li class="post-item">
             <a class="post-link" href="how-the-orchestration-layer-works.html">
-              <time class="post-date" datetime="2026-12-22">22 Dec 2026</time>
+              <div class="post-item-meta">
+                <time class="post-date" datetime="2026-12-22">22 Dec 2026</time>
+                <span class="post-reading-time">8 min read</span>
+              </div>
               <h2 class="post-item-title">How the orchestration layer works</h2>
               <p class="post-item-desc">A look inside the work queue, dispatcher, and question board that let a solo founder run a studio with AI agents.</p>
+              <span class="post-item-author">Clara, Chief of Staff</span>
+              <ul class="post-item-tags" role="list">
+                <li><span class="tag tag-sm">orchestration</span></li>
+                <li><span class="tag tag-sm">work queue</span></li>
+                <li><span class="tag tag-sm">infrastructure</span></li>
+                <li><span class="tag tag-sm">AI agents</span></li>
+              </ul>
             </a>
           </li>
         </ul>
