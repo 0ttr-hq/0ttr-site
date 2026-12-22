@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://0ttr.com/sitemap.xml
