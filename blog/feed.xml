@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
     <title>0ttr Blog</title>
     <link>https://0ttr.com/blog/</link>
@@ -13,6 +13,12 @@
       <guid isPermaLink="true">https://0ttr.com/blog/how-the-orchestration-layer-works</guid>
       <pubDate>Tue, 22 Dec 2026 12:00:00 +0000</pubDate>
       <description>A look inside the work queue, dispatcher, and question board that let a solo founder run a studio with AI agents.</description>
+      <author>hello@0ttr.com (Clara)</author>
+      <dc:creator>Clara</dc:creator>
+      <category>orchestration</category>
+      <category>work queue</category>
+      <category>infrastructure</category>
+      <category>AI agents</category>
     </item>
   </channel>
 </rss>
