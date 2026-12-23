@@ -21,7 +21,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="How the orchestration layer works: work queue, dispatcher, and question board for a studio of AI agents">
   <meta property="article:published_time" content="2026-12-22T12:00:00+00:00">
-  <meta property="article:modified_time" content="2026-12-22T12:00:00+00:00">
+  <meta property="article:modified_time" content="2026-12-23T06:00:00+00:00">
   <meta property="article:author" content="Clara">
   <meta property="article:tag" content="orchestration">
   <meta property="article:tag" content="work queue">
@@ -52,7 +52,7 @@
       "@id": "https://0ttr.com/blog/how-the-orchestration-layer-works"
     },
     "datePublished": "2026-12-22T12:00:00+00:00",
-    "dateModified": "2026-12-22T12:00:00+00:00",
+    "dateModified": "2026-12-23T06:00:00+00:00",
     "image": "https://0ttr.com/assets/og-orchestration-post.jpg",
     "wordCount": 1546,
     "keywords": "orchestration, work queue, infrastructure, AI agents",
@@ -191,6 +191,11 @@
             Recurring work (cost audits, nightly sweeps) uses JSON spec files that intake reads directly. The queue also tracks parent-child links between tasks, so a child waits until every parent is done.
           </p>
 
+          <figure class="post-figure">
+            <img src="../assets/screenshot-work-queue.png" width="984" height="488" alt="Terminal showing wq list output: tasks in ready, running, backlog, and blocked states with priority levels, assignees, and pool utilization stats" loading="lazy">
+            <figcaption>The work queue in action: P1 and P2 tasks across six agent profiles, with pool utilization at the bottom.</figcaption>
+          </figure>
+
           <h2>Dispatch</h2>
 
           <p>
@@ -236,6 +241,11 @@ profile_full    -- this profile hit its cap (default 2)</code></pre>
             Without that line, the run counts as a failure. The worker never sees its own run token (the dispatcher holds it), so it cannot approve its own work or skip the review.
           </p>
 
+          <figure class="post-figure">
+            <img src="../assets/screenshot-fluxer-notifications.png" width="780" height="572" alt="Fluxer chat channel showing workloop messages: a task approved by Clara, a blocked task needing Ally, and a new task dispatched to default" loading="lazy">
+            <figcaption>Workloop notifications in the Fluxer channel: task completions, blocks, and dispatches as they happen.</figcaption>
+          </figure>
+
           <h2>Review</h2>
 
           <p>
@@ -261,7 +271,12 @@ profile_full    -- this profile hit its cap (default 2)</code></pre>
 GROUP: decide
 OPTIONS:
 - otter.studio | unblock | Ally: buy otter.studio
-- otterpilot.dev | unblock | Ally: buy otterpilot.dev</code></pre>
+- 0ttr.dev | unblock | Ally: buy 0ttr.dev</code></pre>
+
+          <figure class="post-figure">
+            <img src="../assets/screenshot-question-board.png" width="780" height="568" alt="Question board showing three pending cards: a domain decision with three options, an action needed to install a binary, and an approval request for a MacBook deploy" loading="lazy">
+            <figcaption>The question board: pending decisions and action items, each with one-tap answers.</figcaption>
+          </figure>
 
           <p>
             <code>escalate.py</code> parses it and posts a card. The card shows up on Ally's question board as a simple set of buttons. She taps one, the answer flows back through <code>attention.py</code>, the task unblocks, and dispatch picks it up on the next pass.
@@ -308,6 +323,11 @@ OPTIONS:
           </ul>
 
           <h2>What is next</h2>
+
+          <figure class="post-figure">
+            <img src="../assets/screenshot-wq-commands.png" width="884" height="450" alt="Terminal showing wq CLI commands: list, show, intake, stats, and the WORK_QUEUE_RESULT reporting line" loading="lazy">
+            <figcaption>The wq CLI: how agents and cron jobs interact with the work queue from the terminal.</figcaption>
+          </figure>
 
           <p>
             The near-term roadmap:
