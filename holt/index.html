@@ -77,12 +77,12 @@
       <section class="hero" aria-labelledby="holt-title">
         <h1 id="holt-title">Durable memory for AI agents, in one Go binary.</h1>
         <p class="lead">
-          Holt gives your agents fast SQLite FTS5 and vector search, two-phase recall, a built-in MCP server, isolated multi-tenant buckets, and nightly distillation. Self-host under MIT or join early access for hosted Holt.
+          Holt gives your agents fast SQLite FTS5 and vector search, two-phase recall, a built-in MCP server, isolated multi-tenant buckets, and nightly distillation. Self-host under MIT or use the hosted Free tier at holt.0ttr.com.
         </p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="docs/">Read the docs</a>
+          <a class="btn btn-primary" href="mailto:hello@0ttr.com?subject=Holt%20Free%20Tier%20API%20Key">Get a Free API key</a>
+          <a class="btn btn-secondary" href="docs/">Read the docs</a>
           <a class="btn btn-secondary" href="https://github.com/0ttr-hq/holt">GitHub (MIT)</a>
-          <a class="btn btn-secondary" href="mailto:hello@0ttr.com?subject=Holt%20Hosted%20Early%20Access">Request hosted access</a>
         </div>
       </section>
 
@@ -169,34 +169,43 @@ export MEMORY_SERVICE_TOKEN="$(openssl rand -base64 32)"
               <li>Nightly distill and LoRA suite</li>
               <li>SQLite WAL snapshot sync</li>
             </ul>
+            <div class="price-cta">
+              <a class="btn btn-secondary" href="https://github.com/0ttr-hq/holt">Clone on GitHub</a>
+            </div>
           </li>
           <li class="price-card price-card-featured">
             <div class="card-head">
               <h3>Hosted Free</h3>
-              <span class="tag tag-cyan">Early access</span>
+              <span class="tag tag-cyan">Live</span>
             </div>
-            <div class="price-figure">Free tier</div>
-            <p>Managed isolated memory bucket for personal agents and prototypes.</p>
+            <div class="price-figure">$0</div>
+            <p>Managed isolated memory bucket at holt.0ttr.com for personal agents and prototypes.</p>
             <ul class="price-list">
               <li>Isolated per-tenant SQLite database</li>
-              <li>Small memory bucket with rate limits</li>
-              <li>API key management and HTTPS endpoint</li>
+              <li>Up to 1,000 memories and 60 req/min</li>
+              <li>HTTPS endpoint and hashed API keys</li>
               <li>No infrastructure to maintain</li>
             </ul>
+            <div class="price-cta">
+              <a class="btn btn-primary" href="mailto:hello@0ttr.com?subject=Holt%20Free%20Tier%20API%20Key">Request a Free API key</a>
+            </div>
           </li>
           <li class="price-card">
             <div class="card-head">
               <h3>Hosted Pro</h3>
-              <span class="tag tag-coral">Early access</span>
+              <span class="tag tag-coral">Waitlist</span>
             </div>
-            <div class="price-figure">Coming soon</div>
+            <div class="price-figure">Waitlist</div>
             <p>Higher quotas, higher request limits, and automated backups for production agents.</p>
             <ul class="price-list">
-              <li>Expanded memory and rate quotas</li>
+              <li>Expanded memory and request quotas</li>
               <li>Multiple API keys per organization</li>
               <li>Automated WAL snapshot backups</li>
-              <li>Email hello@0ttr.com for early access</li>
+              <li>Billing opens after early feedback</li>
             </ul>
+            <div class="price-cta">
+              <a class="btn btn-secondary" href="mailto:hello@0ttr.com?subject=Holt%20Pro%20Waitlist">Join the Pro waitlist</a>
+            </div>
           </li>
         </ul>
       </section>

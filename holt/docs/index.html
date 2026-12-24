@@ -77,12 +77,22 @@
           Everything you need to run Holt locally, deploy it in multi-tenant mode, call the HTTP API or Python SDK, and connect MCP clients.
         </p>
         <ul class="docs-toc">
+          <li><a href="#hosted">Hosted Free tier</a></li>
           <li><a href="#api">HTTP API</a></li>
           <li><a href="#multi-tenancy">Multi-tenancy</a></li>
           <li><a href="#sdk">Python SDK</a></li>
           <li><a href="#mcp">MCP server</a></li>
           <li><a href="#self-hosting">Self-hosting</a></li>
         </ul>
+      </section>
+
+      <hr class="ripple" aria-hidden="true">
+
+      <section class="section docs-section" id="hosted" aria-labelledby="hosted-heading">
+        <h2 id="hosted-heading">Hosted Free tier</h2>
+        <p>Managed Holt runs at <code class="inline-code">https://holt.0ttr.com</code> with per-tenant SQLite isolation. The Free tier includes up to 1,000 memories and 60 requests per minute. Email <a href="mailto:hello@0ttr.com?subject=Holt%20Free%20Tier%20API%20Key">hello@0ttr.com</a> for a Free tier <code class="inline-code">holt_sk_...</code> API key, or email <a href="mailto:hello@0ttr.com?subject=Holt%20Pro%20Waitlist">hello@0ttr.com</a> to join the Pro waitlist for higher quotas.</p>
+        <pre class="code-block"><code>curl -s https://holt.0ttr.com/healthz
+curl -s -H "Authorization: Bearer $HOLT_TOKEN" "https://holt.0ttr.com/memories/index?limit=10"</code></pre>
       </section>
 
       <hr class="ripple" aria-hidden="true">
@@ -161,7 +171,8 @@
         <p>The <code class="inline-code">holt-client</code> package in <code class="inline-code">sdk/python/</code> uses only the Python standard library and works with both single-tenant and multi-tenant Holt servers.</p>
         <pre class="code-block"><code>from holt_client import HoltClient
 
-client = HoltClient("http://127.0.0.1:8790", token="holt_sk_...")
+# Use https://holt.0ttr.com for Hosted Free, or http://127.0.0.1:8790 when self-hosting
+client = HoltClient("https://holt.0ttr.com", token="holt_sk_...")
 created = client.add(
     title="Release checklist",
     content="Run go vet and CGO_ENABLED=0 go test ./... before tagging.",

@@ -88,6 +88,15 @@
   color: var(--cyan);
 }
 
+.price-cta {
+  margin-top: auto;
+  padding-top: 1.15rem;
+}
+
+.price-cta .btn {
+  width: 100%;
+}
+
 .code-block {
   margin: 1rem 0 0;
   padding: 1.1rem 1.25rem;
