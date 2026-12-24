@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Holt: memory engine for AI agents | 0ttr</title>
+  <meta name="description" content="Holt is a single-binary Go memory engine for AI agents with SQLite FTS5, optional Ollama vectors, built-in MCP server, multi-tenant isolation, and nightly distillation.">
+  <meta name="theme-color" content="#090b0f">
+  <link rel="canonical" href="https://0ttr.com/holt/">
+  <link rel="icon" href="../assets/favicon-32x32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://0ttr.com/holt/">
+  <meta property="og:title" content="Holt: memory engine for AI agents">
+  <meta property="og:description" content="Single-binary Go memory engine for AI agents with SQLite FTS5, Ollama vector hybrid search, MCP server, and multi-tenant isolation.">
+  <meta property="og:image" content="https://0ttr.com/assets/og-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Holt memory engine for AI agents by 0ttr">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Holt: memory engine for AI agents">
+  <meta name="twitter:description" content="Single-binary Go memory engine for AI agents with SQLite FTS5, Ollama vector hybrid search, MCP server, and multi-tenant isolation.">
+  <meta name="twitter:image" content="https://0ttr.com/assets/og-card.jpg">
+  <meta name="twitter:image:alt" content="Holt memory engine for AI agents by 0ttr">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="holt.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Holt",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Linux, macOS",
+        "url": "https://0ttr.com/holt/",
+        "downloadUrl": "https://github.com/0ttr-hq/holt",
+        "license": "https://opensource.org/licenses/MIT",
+        "description": "Zero-dependency Go memory engine for AI agents with SQLite FTS5, Ollama vector hybrid search, built-in MCP server, multi-tenant isolation, and nightly distillation.",
+        "author": {
+          "@type": "Organization",
+          "name": "0ttr",
+          "url": "https://0ttr.com"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://0ttr.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Holt", "item": "https://0ttr.com/holt/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="../">
+        <img class="brand-mark" src="../assets/0ttr-mark.svg" width="36" height="36" alt="">
+        <span class="brand-name">0ttr</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="../#work">Work</a>
+        <a href="./" aria-current="page">Holt</a>
+        <a href="docs/">Docs</a>
+        <a href="../blog/">Blog</a>
+        <a href="../#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="holt-title">
+        <h1 id="holt-title">Durable memory for AI agents, in one Go binary.</h1>
+        <p class="lead">
+          Holt gives your agents fast SQLite FTS5 and vector search, two-phase recall, a built-in MCP server, isolated multi-tenant buckets, and nightly distillation. Self-host under MIT or join early access for hosted Holt.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="docs/">Read the docs</a>
+          <a class="btn btn-secondary" href="https://github.com/0ttr-hq/holt">GitHub (MIT)</a>
+          <a class="btn btn-secondary" href="mailto:hello@0ttr.com?subject=Holt%20Hosted%20Early%20Access">Request hosted access</a>
+        </div>
+      </section>
+
+      <hr class="ripple" aria-hidden="true">
+
+      <section class="section" id="features" aria-labelledby="features-heading">
+        <h2 id="features-heading">What ships in Holt</h2>
+        <ul class="work-grid">
+          <li class="card">
+            <div class="card-head">
+              <h3>Single static binary</h3>
+              <span class="tag tag-cyan">Go + SQLite</span>
+            </div>
+            <p>Compiles with CGO_ENABLED=0 using pure-Go SQLite in WAL mode. No external vector cluster, no Redis, and no Python runtime required.</p>
+          </li>
+          <li class="card">
+            <div class="card-head">
+              <h3>Multi-tenant isolation</h3>
+              <span class="tag tag-cyan">Hosted ready</span>
+            </div>
+            <p>Run in single-tenant or multi-tenant mode. Each tenant gets a separate SQLite database, hashed API keys, per-tenant rate limits, and memory quotas.</p>
+          </li>
+          <li class="card">
+            <div class="card-head">
+              <h3>Hybrid search and two-phase recall</h3>
+              <span class="tag tag-cyan">Retrieval</span>
+            </div>
+            <p>Combines SQLite FTS5 BM25 full-text ranking with optional Ollama embeddings. Scan compact summaries first, then fetch full records by ID.</p>
+          </li>
+          <li class="card">
+            <div class="card-head">
+              <h3>Built-in MCP server</h3>
+              <span class="tag tag-cyan">JSON-RPC 2.0</span>
+            </div>
+            <p>Connect Claude Code, Codex, Hermes, or any MCP client over stdio with five built-in tools and explicit write gating.</p>
+          </li>
+          <li class="card">
+            <div class="card-head">
+              <h3>Nightly distillation and LoRA</h3>
+              <span class="tag tag-coral">Consolidation</span>
+            </div>
+            <p>Merge near-duplicates, condense verbose notes, decay stale access scores, and export high-signal memories for QLoRA adapter training.</p>
+          </li>
+          <li class="card">
+            <div class="card-head">
+              <h3>Zero-dependency Python SDK</h3>
+              <span class="tag tag-coral">Client</span>
+            </div>
+            <p>Talk to local or hosted Holt from Python 3.10+ using stdlib only, with typed errors for auth, quotas, and rate limits.</p>
+          </li>
+        </ul>
+      </section>
+
+      <hr class="ripple" aria-hidden="true">
+
+      <section class="section" id="quickstart" aria-labelledby="quickstart-heading">
+        <h2 id="quickstart-heading">Quickstart</h2>
+        <pre class="code-block"><code>git clone https://github.com/0ttr-hq/holt.git
+cd holt
+CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o holt ./cmd/holt
+
+export MEMORY_SERVICE_TOKEN="$(openssl rand -base64 32)"
+./holt serve</code></pre>
+        <p class="lead" style="margin-top: 1.1rem; font-size: 0.98rem;">
+          Need Docker, systemd, Caddy TLS, or multi-tenant provisioning? See the <a href="docs/#self-hosting">self-hosting guide</a> and <a href="docs/#api">API reference</a>.
+        </p>
+      </section>
+
+      <hr class="ripple" aria-hidden="true">
+
+      <section class="section" id="pricing" aria-labelledby="pricing-heading">
+        <h2 id="pricing-heading">Plans</h2>
+        <ul class="pricing-grid">
+          <li class="price-card">
+            <div class="card-head">
+              <h3>Self-Hosted</h3>
+              <span class="tag tag-cyan">MIT</span>
+            </div>
+            <div class="price-figure">$0</div>
+            <p>Run Holt on your own laptop, server, or container cluster with full source code.</p>
+            <ul class="price-list">
+              <li>Single-tenant and multi-tenant modes</li>
+              <li>HTTP API, MCP server, and Python SDK</li>
+              <li>Nightly distill and LoRA suite</li>
+              <li>SQLite WAL snapshot sync</li>
+            </ul>
+          </li>
+          <li class="price-card price-card-featured">
+            <div class="card-head">
+              <h3>Hosted Free</h3>
+              <span class="tag tag-cyan">Early access</span>
+            </div>
+            <div class="price-figure">Free tier</div>
+            <p>Managed isolated memory bucket for personal agents and prototypes.</p>
+            <ul class="price-list">
+              <li>Isolated per-tenant SQLite database</li>
+              <li>Small memory bucket with rate limits</li>
+              <li>API key management and HTTPS endpoint</li>
+              <li>No infrastructure to maintain</li>
+            </ul>
+          </li>
+          <li class="price-card">
+            <div class="card-head">
+              <h3>Hosted Pro</h3>
+              <span class="tag tag-coral">Early access</span>
+            </div>
+            <div class="price-figure">Coming soon</div>
+            <p>Higher quotas, higher request limits, and automated backups for production agents.</p>
+            <ul class="price-list">
+              <li>Expanded memory and rate quotas</li>
+              <li>Multiple API keys per organization</li>
+              <li>Automated WAL snapshot backups</li>
+              <li>Email hello@0ttr.com for early access</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>0ttr, 2026</span>
+    </footer>
+  </div>
+</body>
+</html>

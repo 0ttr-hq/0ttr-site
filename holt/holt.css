@@ -1,0 +1,189 @@
+/* Holt product and documentation styles, extending styles.css */
+
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 1.2rem;
+  border-radius: 10px;
+  font-size: 0.94rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid var(--border-strong);
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+.btn-primary {
+  background: var(--cyan-soft);
+  border-color: rgba(59, 226, 224, 0.45);
+  color: var(--cyan);
+}
+
+.btn-primary:hover {
+  background: rgba(59, 226, 224, 0.2);
+  border-color: var(--cyan);
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.btn-secondary:hover {
+  border-color: var(--coral);
+  color: var(--coral);
+}
+
+.pricing-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.price-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.price-card-featured {
+  border-color: rgba(59, 226, 224, 0.35);
+}
+
+.price-figure {
+  margin: 0.5rem 0 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 1.45rem;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.price-list {
+  list-style: none;
+  margin: 0.85rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+.price-list li::before {
+  content: "+ ";
+  font-family: var(--font-mono);
+  color: var(--cyan);
+}
+
+.code-block {
+  margin: 1rem 0 0;
+  padding: 1.1rem 1.25rem;
+  background: #0c1017;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.code-block code {
+  font-family: inherit;
+}
+
+.inline-code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  padding: 0.12rem 0.38rem;
+  border-radius: 6px;
+  background: rgba(238, 242, 247, 0.07);
+  color: var(--ink);
+}
+
+.docs-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+}
+
+.docs-toc a {
+  color: var(--cyan);
+  text-decoration: none;
+}
+
+.docs-toc a:hover {
+  text-decoration: underline;
+}
+
+.docs-table-wrap {
+  margin-top: 1rem;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.docs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  text-align: left;
+}
+
+.docs-table th,
+.docs-table td {
+  padding: 0.7rem 0.9rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.docs-table th {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+.docs-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.docs-section h3 {
+  margin: 1.75rem 0 0.5rem;
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.docs-section p {
+  margin: 0.5rem 0 0;
+  max-width: 64ch;
+  color: var(--ink-soft);
+}
+
+@media (min-width: 640px) {
+  .pricing-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
