@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Every Memory Vendor Wins Their Own Benchmark | 0ttr</title>
-  <meta name="description" content="We collected every public benchmark score for nine AI agent memory systems. The pattern: vendors score 10 to 30 points higher on their own benchmarks than independent testers find. Here are the numbers.">
+  <meta name="description" content="We collected every public benchmark score for nine AI agent memory systems. The pattern: vendors almost always score higher on their own benchmarks than independent testers find. Here are the numbers.">
   <meta name="theme-color" content="#090b0f">
   <link rel="canonical" href="https://0ttr.com/blog/every-memory-vendor-wins-their-own-benchmark">
   <link rel="icon" href="../assets/favicon-32x32.png" sizes="32x32" type="image/png">
@@ -15,7 +15,7 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://0ttr.com/blog/every-memory-vendor-wins-their-own-benchmark">
   <meta property="og:title" content="Every Memory Vendor Wins Their Own Benchmark">
-  <meta property="og:description" content="We collected every public benchmark score for nine AI agent memory systems. The pattern: vendors score 10 to 30 points higher on their own benchmarks than independent testers find.">
+  <meta property="og:description" content="We collected every public benchmark score for nine AI agent memory systems. The pattern: vendors almost always score higher on their own benchmarks than independent testers find.">
   <meta property="og:image" content="https://0ttr.com/assets/og-blog.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -30,7 +30,7 @@
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Every Memory Vendor Wins Their Own Benchmark">
-  <meta name="twitter:description" content="We collected every public benchmark score for nine AI agent memory systems. The pattern: vendors score 10 to 30 points higher on their own benchmarks than independent testers find.">
+  <meta name="twitter:description" content="We collected every public benchmark score for nine AI agent memory systems. The pattern: vendors almost always score higher on their own benchmarks than independent testers find.">
   <meta name="twitter:image" content="https://0ttr.com/assets/og-blog.jpg">
   <meta name="twitter:image:alt" content="Every Memory Vendor Wins Their Own Benchmark: nine systems, five benchmarks, and the flattery gap">
 
@@ -44,7 +44,7 @@
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     "headline": "Every Memory Vendor Wins Their Own Benchmark",
-    "description": "We collected every public benchmark score for nine AI agent memory systems. The pattern: vendors score 10 to 30 points higher on their own benchmarks than independent testers find.",
+    "description": "We collected every public benchmark score for nine AI agent memory systems. The pattern: vendors almost always score higher on their own benchmarks than independent testers find.",
     "url": "https://0ttr.com/blog/every-memory-vendor-wins-their-own-benchmark",
     "mainEntityOfPage": {
       "@type": "WebPage",
@@ -204,7 +204,7 @@
           </nav>
           <h1 class="post-title">Every Memory Vendor Wins Their Own Benchmark</h1>
           <p class="post-lead">
-            We collected every public benchmark score for nine AI agent memory systems across five evaluation datasets. The pattern is consistent: vendors score 10 to 30 points higher when they run and grade their own systems than when independent testers do the same work.
+            We collected every public benchmark score for nine AI agent memory systems across five evaluation datasets. The pattern is consistent: vendors almost always score higher when they run and grade their own systems than when independent testers do the same work. The median gap is about 10 points; some pairs diverge by 30.
           </p>
           <div class="post-meta">
             <time class="post-date" datetime="2026-12-26">26 Dec 2026</time>
@@ -328,11 +328,32 @@
                 <td class="score-third">77.1% <span class="source-tag">OmniMemEval</span></td>
                 <td class="score-gap">&minus;3.1</td>
               </tr>
+              <tr>
+                <td>Cognee</td>
+                <td>BEAM 10M</td>
+                <td class="score-self">67.0</td>
+                <td class="score-third">56.0 <span class="source-tag">OmniMemEval</span></td>
+                <td class="score-gap"><span class="flattery-bar" style="width: 44px"></span>+11.0</td>
+              </tr>
+              <tr>
+                <td>Mem0</td>
+                <td>BEAM 10M</td>
+                <td class="score-self">48.6</td>
+                <td class="score-third">43.3 <span class="source-tag">OmniMemEval</span></td>
+                <td class="score-gap"><span class="flattery-bar" style="width: 21px"></span>+5.3</td>
+              </tr>
+              <tr>
+                <td>Hindsight</td>
+                <td>BEAM 10M</td>
+                <td class="score-self">64.1</td>
+                <td class="score-third">59.8 <span class="source-tag">OmniMemEval</span></td>
+                <td class="score-gap"><span class="flattery-bar" style="width: 17px"></span>+4.3</td>
+              </tr>
             </tbody>
           </table>
 
           <p>
-            The median flattery gap across these comparisons is 20 points. The range is 7.8 (Cognee on LoCoMo) to 30.9 (Zep on LoCoMo). These are not measurement noise. A 20-point gap on a 1,540-question benchmark means roughly 300 more wrong answers than the vendor claims.
+            The median flattery gap across these 13 comparisons is about 10 points (using the best available third-party score for each pair). The range spans &minus;3.1 (Letta on LoCoMo, where the third party measured higher) to +30.9 (Zep on LoCoMo). Ten of the 13 pairs show a positive gap of 4 points or more. On a 1,540-question benchmark, a 10-point gap means roughly 150 more wrong answers than the vendor claims.
           </p>
 
           <h2>Why the scores diverge</h2>
@@ -423,7 +444,7 @@
                 <td>OpenClaw</td>
                 <td>88.2%</td>
                 <td>Databricks</td>
-                <td><a href="https://neurophic.ai/benchmarks/locomo">Databricks evaluation</a></td>
+                <td><a href="https://openclaw.ai/benchmarks/locomo">Databricks evaluation</a></td>
               </tr>
               <tr>
                 <td>Mem0</td>
@@ -692,7 +713,7 @@
             Five conclusions from collecting this data:
           </p>
           <ol>
-            <li><strong>The flattery gap is real and large.</strong> Almost every vendor with both self-reported and third-party scores shows a positive gap. The median is 20 points. The exception is Letta on LoCoMo, where OmniMemEval measured 77.1% against a self-reported 74.0%, a negative gap of 3.1 points.</li>
+            <li><strong>The flattery gap is real and consistent.</strong> Almost every vendor with both self-reported and third-party scores shows a positive gap. Across 13 pairs the median is about 10 points and the range spans &minus;3.1 to +30.9. The exception is Letta on LoCoMo, where OmniMemEval measured 77.1% against a self-reported 74.0%, a negative gap of 3.1 points.</li>
             <li><strong>OmniMemEval by MemTensor is the most useful independent benchmark source.</strong> It tested the most systems on the most benchmarks using consistent methodology. It is not perfect (some adapters had integration issues), but it is the closest thing to a neutral leaderboard that exists.</li>
             <li><strong>Graphon Labs sets the standard for benchmark reporting.</strong> Publishing answer files, naming models, and providing reproducible harness code. Other vendors should do the same.</li>
             <li><strong>LoCoMo and LongMemEval measure different things.</strong> Some systems (like Letta) do surprisingly well on LongMemEval despite modest LoCoMo scores, because LongMemEval tests knowledge updates and abstention, not just recall.</li>
