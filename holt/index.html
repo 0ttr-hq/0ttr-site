@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Holt: memory engine for AI agents | 0ttr</title>
-  <meta name="description" content="Holt is a single-binary Go memory engine for AI agents with SQLite FTS5, optional Ollama vectors, built-in MCP server, multi-tenant isolation, and nightly distillation.">
+  <meta name="description" content="Holt is a single-binary Go memory engine for AI agents with SQLite FTS5, optional Ollama vectors, built-in MCP server, and nightly distillation.">
   <meta name="theme-color" content="#090b0f">
   <link rel="canonical" href="https://0ttr.com/holt/">
   <link rel="icon" href="../assets/favicon-32x32.png" sizes="32x32" type="image/png">
@@ -13,14 +13,14 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://0ttr.com/holt/">
   <meta property="og:title" content="Holt: memory engine for AI agents">
-  <meta property="og:description" content="Single-binary Go memory engine for AI agents with SQLite FTS5, Ollama vector hybrid search, MCP server, and multi-tenant isolation.">
+  <meta property="og:description" content="Single-binary Go memory engine for AI agents with SQLite FTS5, Ollama vector hybrid search, and MCP server.">
   <meta property="og:image" content="https://0ttr.com/assets/og-card.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Holt memory engine for AI agents by 0ttr">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Holt: memory engine for AI agents">
-  <meta name="twitter:description" content="Single-binary Go memory engine for AI agents with SQLite FTS5, Ollama vector hybrid search, MCP server, and multi-tenant isolation.">
+  <meta name="twitter:description" content="Single-binary Go memory engine for AI agents with SQLite FTS5, Ollama vector hybrid search, and MCP server.">
   <meta name="twitter:image" content="https://0ttr.com/assets/og-card.jpg">
   <meta name="twitter:image:alt" content="Holt memory engine for AI agents by 0ttr">
   <link rel="stylesheet" href="../styles.css">
@@ -37,7 +37,7 @@
         "url": "https://0ttr.com/holt/",
         "downloadUrl": "https://github.com/0ttr-hq/holt",
         "license": "https://opensource.org/licenses/MIT",
-        "description": "Zero-dependency Go memory engine for AI agents with SQLite FTS5, Ollama vector hybrid search, built-in MCP server, multi-tenant isolation, and nightly distillation.",
+        "description": "Zero-dependency Go memory engine for AI agents with SQLite FTS5, Ollama vector hybrid search, built-in MCP server, and nightly distillation.",
         "author": {
           "@type": "Organization",
           "name": "0ttr",
@@ -77,7 +77,7 @@
       <section class="hero" aria-labelledby="holt-title">
         <h1 id="holt-title">Durable memory for AI agents, in one Go binary.</h1>
         <p class="lead">
-          Holt gives your agents fast SQLite FTS5 and vector search, two-phase recall, a built-in MCP server, isolated multi-tenant buckets, and nightly distillation. Self-host under MIT. A hosted option is being considered.
+          Holt gives your agents fast SQLite FTS5 and vector search, two-phase recall, a built-in MCP server, and nightly distillation. Self-host under MIT. A hosted option is being considered.
         </p>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://github.com/0ttr-hq/holt">Get started</a>
@@ -100,10 +100,10 @@
           </li>
           <li class="card">
             <div class="card-head">
-              <h3>Multi-tenant isolation</h3>
-              <span class="tag tag-cyan">Hosted ready</span>
+              <h3>Two-bucket isolation</h3>
+              <span class="tag tag-cyan">Organization</span>
             </div>
-            <p>Run in single-tenant or multi-tenant mode. Each tenant gets a separate SQLite database, hashed API keys, per-tenant rate limits, and memory quotas.</p>
+            <p>Keep personal memories separate from team memories with optional scope filtering such as global, myproject, backend, and docs.</p>
           </li>
           <li class="card">
             <div class="card-head">
@@ -128,10 +128,10 @@
           </li>
           <li class="card">
             <div class="card-head">
-              <h3>Zero-dependency Python SDK</h3>
-              <span class="tag tag-coral">Client</span>
+              <h3>Event webhooks</h3>
+              <span class="tag tag-coral">Integration</span>
             </div>
-            <p>Talk to local or hosted Holt from Python 3.10+ using stdlib only, with typed errors for auth, quotas, and rate limits.</p>
+            <p>POST JSON events on every memory create, update, and delete to any webhook URL for real-time integrations with your agent stack.</p>
           </li>
         </ul>
       </section>
@@ -147,7 +147,7 @@ CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o holt ./cmd/holt
 export MEMORY_SERVICE_TOKEN="$(openssl rand -base64 32)"
 ./holt serve</code></pre>
         <p class="lead" style="margin-top: 1.1rem; font-size: 0.98rem;">
-          Need Docker, systemd, Caddy TLS, or multi-tenant provisioning? See the <a href="docs/#self-hosting">self-hosting guide</a> and <a href="docs/#api">API reference</a>.
+          Need Docker, systemd, or Caddy TLS? See the <a href="docs/#self-hosting">self-hosting guide</a> and <a href="docs/#api">API reference</a>.
         </p>
       </section>
 
@@ -164,8 +164,8 @@ export MEMORY_SERVICE_TOKEN="$(openssl rand -base64 32)"
             <div class="price-figure">$0</div>
             <p>Run Holt on your own laptop, server, or container cluster with full source code.</p>
             <ul class="price-list">
-              <li>Single-tenant and multi-tenant modes</li>
-              <li>HTTP API, MCP server, and Python SDK</li>
+              <li>Single-tenant mode with bearer auth</li>
+              <li>HTTP API and MCP server</li>
               <li>Nightly distill and LoRA suite</li>
               <li>SQLite WAL snapshot sync</li>
             </ul>
