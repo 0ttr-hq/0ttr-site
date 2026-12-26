@@ -229,7 +229,7 @@
     },
     {
       "name": "PropMem",
-      "url": "https://arxiv.org/abs/2409.03000",
+      "url": "https://github.com/ProsusAI/MemEval",
       "type": "Research",
       "scores": {
         "LoCoMo": {
@@ -265,6 +265,21 @@
         "DolphinBench": {
           "self": 84.0,
           "note": "$11.84 cost"
+        }
+      }
+    },
+    {
+      "name": "OpenClaw",
+      "url": "https://neurophic.ai",
+      "type": "OSS",
+      "scores": {
+        "LoCoMo": {
+          "third_party": [
+            88.2
+          ],
+          "third_party_sources": [
+            "Databricks"
+          ]
         }
       }
     },
@@ -348,6 +363,60 @@
       "best_third_party": 83.5,
       "gap_vs_best": 7.8,
       "gap_vs_worst": 7.8
+    },
+    {
+      "system": "Zep (Graphiti)",
+      "benchmark": "LongMemEval",
+      "self": 90.2,
+      "worst_third_party": 79.8,
+      "best_third_party": 79.8,
+      "gap_vs_best": 10.4,
+      "gap_vs_worst": 10.4
+    },
+    {
+      "system": "Hindsight",
+      "benchmark": "LoCoMo",
+      "self": 92.0,
+      "worst_third_party": 82.0,
+      "best_third_party": 82.0,
+      "gap_vs_best": 10.0,
+      "gap_vs_worst": 10.0
+    },
+    {
+      "system": "Letta",
+      "benchmark": "LoCoMo",
+      "self": 74.0,
+      "worst_third_party": 77.1,
+      "best_third_party": 77.1,
+      "gap_vs_best": -3.1,
+      "gap_vs_worst": -3.1
+    },
+    {
+      "system": "Mem0",
+      "benchmark": "BEAM_10M",
+      "self": 48.6,
+      "worst_third_party": 43.3,
+      "best_third_party": 43.3,
+      "gap_vs_best": 5.3,
+      "gap_vs_worst": 5.3
+    },
+    {
+      "system": "Hindsight",
+      "benchmark": "BEAM_10M",
+      "self": 64.1,
+      "worst_third_party": 59.8,
+      "best_third_party": 59.8,
+      "gap_vs_best": 4.3,
+      "gap_vs_worst": 4.3
+    },
+    {
+      "system": "Cognee",
+      "benchmark": "BEAM_10M",
+      "self": 67.0,
+      "worst_third_party": 56.0,
+      "best_third_party": 56.0,
+      "gap_vs_best": 11.0,
+      "gap_vs_worst": 11.0
     }
   ]
 }
