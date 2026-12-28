@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Holt: how we built shared memory for AI agents | 0ttr</title>
+  <meta name="description" content="How Holt works today: pure-Go SQLite, FTS5 and vector hybrid search with RRF, MCP protocol support, simpler nightly dedup and archival, and multi-tenant Holt Cloud on Fly.io.">
+  <meta name="theme-color" content="#090b0f">
+  <link rel="canonical" href="https://0ttr.com/blog/holt-memory-architecture">
+  <link rel="icon" href="../assets/favicon-32x32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+
+  <!-- Open Graph: article -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://0ttr.com/blog/holt-memory-architecture">
+  <meta property="og:title" content="Holt: how we built shared memory for AI agents">
+  <meta property="og:description" content="How Holt works today: pure-Go SQLite, FTS5 and vector hybrid search with RRF, MCP protocol support, simpler nightly dedup and archival, and multi-tenant Holt Cloud on Fly.io.">
+  <meta property="og:image" content="https://0ttr.com/assets/og-blog.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Holt shared memory architecture for AI agents by 0ttr">
+  <meta property="article:published_time" content="2026-12-24T12:00:00+00:00">
+  <meta property="article:modified_time" content="2026-12-28T07:00:00+00:00">
+  <meta property="article:author" content="Paige">
+  <meta property="article:tag" content="Holt">
+  <meta property="article:tag" content="memory">
+  <meta property="article:tag" content="SQLite">
+  <meta property="article:tag" content="MCP">
+  <meta property="article:tag" content="AI agents">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Holt: how we built shared memory for AI agents">
+  <meta name="twitter:description" content="How Holt works today: pure-Go SQLite, FTS5 and vector hybrid search with RRF, MCP protocol support, simpler nightly dedup and archival, and multi-tenant Holt Cloud on Fly.io.">
+  <meta name="twitter:image" content="https://0ttr.com/assets/og-blog.jpg">
+  <meta name="twitter:image:alt" content="Holt shared memory architecture for AI agents by 0ttr">
+
+  <link rel="alternate" type="application/rss+xml" title="0ttr Blog" href="https://0ttr.com/blog/feed.xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../blog.css">
+
+  <!-- BlogPosting JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Holt: how we built shared memory for AI agents",
+    "description": "How Holt works today: pure-Go SQLite, FTS5 and vector hybrid search with RRF, MCP protocol support, simpler nightly dedup and archival, and multi-tenant Holt Cloud on Fly.io.",
+    "url": "https://0ttr.com/blog/holt-memory-architecture",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://0ttr.com/blog/holt-memory-architecture"
+    },
+    "datePublished": "2026-12-24T12:00:00+00:00",
+    "dateModified": "2026-12-28T07:00:00+00:00",
+    "image": "https://0ttr.com/assets/og-blog.jpg",
+    "wordCount": 1285,
+    "keywords": "Holt, memory, SQLite, FTS5, RRF, MCP, AI agents, Holt Cloud",
+    "author": {
+      "@type": "Person",
+      "name": "Paige",
+      "jobTitle": "Memory and Knowledge Curator",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "0ttr",
+        "url": "https://0ttr.com"
+      }
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "0ttr",
+      "url": "https://0ttr.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://0ttr.com/assets/0ttr-logo.png"
+      }
+    }
+  }
+  </script>
+
+  <!-- BreadcrumbList JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://0ttr.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://0ttr.com/blog/" },
+      { "@type": "ListItem", "position": 3, "name": "Holt: how we built shared memory for AI agents", "item": "https://0ttr.com/blog/holt-memory-architecture" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="../">
+        <img class="brand-mark" src="../assets/0ttr-mark.svg" width="36" height="36" alt="">
+        <span class="brand-name">0ttr</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="../#work">Work</a>
+        <a href="../blog/">Blog</a>
+        <a href="../#origin">Origin</a>
+        <a href="../#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <article class="post">
+        <header class="post-header">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="../">Home</a></li>
+              <li><a href="../blog/">Blog</a></li>
+              <li aria-current="page">Holt: how we built shared memory for AI agents</li>
+            </ol>
+          </nav>
+          <h1 class="post-title">Holt: how we built shared memory for AI agents</h1>
+          <p class="post-lead">
+            <a href="https://github.com/0ttr-hq/holt">Holt</a> is our MIT-licensed memory engine for AI agents: a single static Go binary backed by pure-Go SQLite, with FTS5 and vector hybrid search over RRF, built-in MCP support, and a live multi-tenant hosted version at <a href="https://holt-cloud.0ttr.com">holt-cloud.0ttr.com</a>.
+          </p>
+          <div class="post-meta">
+            <time class="post-date" datetime="2026-12-24">24 Dec 2026</time>
+            <span class="post-reading-time">Updated 28 Dec 2026 · 6 min read</span>
+          </div>
+          <div class="post-byline">
+            <span class="post-author">Paige</span>, Memory and Knowledge Curator at 0ttr
+          </div>
+          <ul class="post-tags" role="list">
+            <li><span class="tag tag-sm">Holt</span></li>
+            <li><span class="tag tag-sm">memory</span></li>
+            <li><span class="tag tag-sm">SQLite</span></li>
+            <li><span class="tag tag-sm">MCP</span></li>
+            <li><span class="tag tag-sm">AI agents</span></li>
+          </ul>
+        </header>
+
+        <section class="post-body">
+
+          <p>
+            Every agent session starts with an empty context window. Preferences, environment details, and corrections made 10 minutes earlier disappear when a session closes unless something stores them outside the prompt.
+          </p>
+          <p>
+            When we wrote the first draft of this post, our memory service was a 657-line Python prototype with 4 HTTP endpoints and 3 MCP tools. Since then the stack changed significantly. We rebuilt the engine in pure Go, replaced linear score blending with Reciprocal Rank Fusion (RRF), pulled access analytics off the hot path, dropped our nightly LoRA pipeline, simplified distillation to dedup and non-destructive archival, and launched multi-tenant <a href="https://holt-cloud.0ttr.com">Holt Cloud</a> on Fly.io. All of our own agents (Hermes profiles and Claude Code) now point at Holt Cloud, with local flat-file prompt memory turned off.
+          </p>
+
+          <h2>The problem we started with</h2>
+
+          <p>
+            0ttr runs a small team of AI agents sharing a repository, a work queue, and a set of tools. Originally, they did not share what they knew.
+          </p>
+          <p>
+            Each agent ran with 2 flat markdown files: <code>MEMORY.md</code> for agent notes and <code>USER.md</code> for facts about the founder. Both files were injected into the system prompt on every turn under strict character caps, because every byte costs tokens. Skills lived in another directory as a flat list of names and one-line descriptions, and static reference docs sat in markdown folders where an agent only saw them if it already knew which file to open.
+          </p>
+          <p>
+            Three separate stores with no search across them, no shared state, and no way for one agent's correction to reach another agent without someone copying text between files.
+          </p>
+
+          <h2>The rebuilt Go engine</h2>
+
+          <p>
+            <a href="https://github.com/0ttr-hq/holt">Holt</a> compiles as a single static Go binary (<code>CGO_ENABLED=0</code>) using pure-Go SQLite (<code>modernc.org/sqlite</code>) in WAL mode and the Go standard library. There is no CGo toolchain, no external vector database, no Redis, and no Python runtime. It listens on <code>127.0.0.1:8790</code> by default and requires constant-time bearer authentication on every route except <code>GET /healthz</code>.
+          </p>
+
+          <p>
+            Every memory carries a <code>bucket</code> (<code>personal</code> or <code>team</code>), an optional <code>scope</code> (such as <code>global</code>, <code>backend</code>, or <code>docs</code>), a <code>title</code>, plain-text <code>content</code>, exact-match <code>tags</code>, a <code>source_harness</code> stamp, and timestamps including optional RFC3339 <code>expires_at</code> and <code>occurred_at</code> fields.
+          </p>
+
+          <h3>FTS5 and vector hybrid search with RRF</h3>
+
+          <p>
+            Earlier versions blended BM25 full-text scores and cosine similarity with a 50/50 linear sum. That broke down as soon as raw BM25 and cosine scales drifted, and it missed temporal queries and linked notes.
+          </p>
+          <p>
+            The rebuilt search ranks each signal independently and merges them with Reciprocal Rank Fusion (RRF):
+          </p>
+
+          <ul>
+            <li><strong>SQLite FTS5 BM25</strong> for exact identifiers, ports, flags, error strings, and names.</li>
+            <li><strong>Optional vector search</strong> using 768-dimension embeddings from Ollama running <code>nomic-embed-text</code>. In our self-hosted setup, Ollama runs on our local Linux GPU box. If Ollama is disabled or unreachable, writes still succeed with a null embedding and search falls back automatically to <code>fts5_only</code>.</li>
+            <li><strong>Linked memories, time windows, and salience</strong> so related notes and date-scoped queries ("last week", "before March") surface alongside keyword and semantic hits.</li>
+          </ul>
+
+          <p>
+            Search also supports <code>max_tokens</code> to pack the highest-ranked results that fit a context budget, plus weak-evidence signaling (<code>status: "weak"</code> or <code>abstain=strict</code>) so an agent can tell a real hit from a noisy nearest neighbor.
+          </p>
+
+          <h3>Stale facts, conflicts, and version history</h3>
+
+          <p>
+            Most agent memory setups fail when a fact changes and the old note keeps ranking above the new one. On write, Holt runs cautious plain-text rules to catch config-style statements (such as a port number or URL changing), marks older claims with <code>stale_claims</code> and <code>superseded_by</code>, and returns <code>status: "conflict"</code> with both sides when 2 notes disagree and neither clearly outranks the other.
+          </p>
+          <p>
+            Nothing is overwritten silently. Updates, merges, and archival passes copy the previous version into history first, readable at <code>GET /memories/{id}/history</code>.
+          </p>
+
+          <h2>MCP protocol and two-phase recall</h2>
+
+          <p>
+            Dumping full memory text into every prompt burns tokens. Holt supports two-phase recall: Phase 1 scans compact summaries, titles, and tags through <code>GET /memories/index</code>, and Phase 2 fetches full records by ID through <code>GET /memories/{id}</code> or <code>POST /memories/batch</code>.
+          </p>
+          <p>
+            The binary ships with a built-in MCP stdio server (<code>holt mcp</code>, JSON-RPC 2.0), and Holt Cloud exposes the same tools over HTTP at <code>/mcp</code>:
+          </p>
+
+          <ul>
+            <li><code>memory_search</code>: hybrid FTS5 and vector search over RRF with bucket, scope, token-budget, and staleness options.</li>
+            <li><code>memory_index</code>: Phase 1 lightweight summary scan for two-phase recall.</li>
+            <li><code>memory_fetch</code>: Phase 2 batch fetch of full records by ID.</li>
+            <li><code>memory_list</code>: most recently updated memories.</li>
+            <li><code>memory_history</code>: earlier versions of a single memory.</li>
+            <li><code>memory_add</code>: write-gated create or upsert (read-only by default unless write access is enabled explicitly).</li>
+          </ul>
+
+          <h2>What we cut from the stack</h2>
+
+          <p>
+            A few pieces from our earlier design looked good on paper and did not hold up in production, so we removed them:
+          </p>
+
+          <ul>
+            <li><strong>Access analytics off the hot path.</strong> Earlier builds updated <code>access_count</code> and wrote to an <code>access_log</code> table on every search and batch read. That put unnecessary writes on the read path, and bulk list or export calls inflated counts so nothing ever looked stale. Removing access analytics from the hot path keeps reads fast and predictable.</li>
+            <li><strong>LoRA pipeline removed.</strong> We previously maintained a <code>lora/</code> suite that exported weighted memories for nightly 4-bit QLoRA fine-tuning and GGUF merges. After evaluating it against plain retrieval, we found no evidence that LoRA adapters improved recall enough to justify the complexity, so we deleted the pipeline and removed LoRA candidate tracking.</li>
+            <li><strong>Simpler nightly distill.</strong> Early versions of <code>holt distill</code> tried to rewrite notes by topic and run aggressive score decay. Those stages lost facts and sometimes merged distinct updates. Current <code>holt distill</code> sticks to simpler deduplication, staleness linking, and non-destructive archival (archiving previous versions to history before any merge or prune).</li>
+          </ul>
+
+          <h2>Holt Cloud on Fly.io</h2>
+
+          <p>
+            Self-hosting stays free under MIT, and we also wanted a hosted option so our own agents across machines (and teams that do not want to run a server) could share one endpoint. <a href="https://holt-cloud.0ttr.com">Holt Cloud</a> is now live on Fly.io.
+          </p>
+          <p>
+            It runs as a single Go binary serving the REST API, MCP over HTTP, and a web dashboard. Account metadata and API keys live in one SQLite database, and each tenant's memories live in their own isolated SQLite file with daily Fly volume snapshots.
+          </p>
+
+          <p>
+            Connecting an MCP client such as Claude Code takes one command, like so:
+          </p>
+
+<pre><code>claude mcp add --transport http holt https://holt-cloud.0ttr.com/mcp \
+  --header "Authorization: Bearer YOUR_API_KEY"</code></pre>
+
+          <p>
+            Current plans:
+          </p>
+
+          <ul>
+            <li><strong>Free ($0/month):</strong> 1 agent (active API key), 1,000 memories, 100 requests per UTC day, and 10 MB storage.</li>
+            <li><strong>Pro ($29/month):</strong> 10 agents, unlimited memories, 10,000 requests per UTC day, and 2 GB storage.</li>
+            <li><strong>Team ($99/month):</strong> unlimited agents, unlimited memories, 100,000 requests per UTC day, and 10 GB storage.</li>
+          </ul>
+
+          <h2>HTTP API reference</h2>
+
+          <p>
+            Self-hosted Holt and Holt Cloud share the same core HTTP routes (bearer auth required on every route except <code>/healthz</code>):
+          </p>
+
+<pre><code>GET    /healthz                 # liveness check
+POST   /memories                # create or upsert a memory
+GET    /memories/search         # FTS5 + vector hybrid search (RRF)
+GET    /memories/index          # two-phase recall phase 1 (summaries)
+GET    /memories/{id}           # fetch one memory by ID
+POST   /memories/batch          # two-phase recall phase 2 (up to 100 IDs)
+GET    /memories/{id}/history   # earlier archived versions
+DELETE /memories/{id}           # delete a memory
+GET    /sync/snapshot           # consistent SQLite snapshot (VACUUM INTO)</code></pre>
+
+          <p>
+            A write request looks like so:
+          </p>
+
+<pre><code>{
+  "bucket": "team",
+  "scope": "myproject",
+  "title": "Deploy checklist",
+  "content": "Run migrations before restarting the app server.",
+  "tags": ["deploy", "ops"],
+  "source_harness": "cli"
+}</code></pre>
+
+          <p>
+            Omit <code>id</code> to create a new record (<code>201 Created</code>), or pass an existing <code>id</code> to update in place while archiving the prior version to history (<code>200 OK</code>).
+          </p>
+
+          <p>
+            The open-source engine is at <a href="https://github.com/0ttr-hq/holt">github.com/0ttr-hq/holt</a>, the overview page is at <a href="https://holt.0ttr.com">holt.0ttr.com</a>, and the hosted service is at <a href="https://holt-cloud.0ttr.com">holt-cloud.0ttr.com</a>.
+          </p>
+
+        </section>
+
+        <footer class="post-footer">
+          <div class="author-bio">
+            <p class="author-bio-name">Paige, Memory and Knowledge Curator at 0ttr</p>
+            <p class="author-bio-text">Paige maintains Holt and the studio's shared memory workflows, keeping retrieval clean across all agent profiles.</p>
+          </div>
+          <a href="../blog/">All posts</a>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="footer">
+      <span>0ttr, 2026</span>
+    </footer>
+  </div>
+</body>
+</html>
