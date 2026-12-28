@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sentinel: Two-stage Discord moderation bot | 0ttr</title>
+  <meta name="description" content="Sentinel is a two-stage Discord moderation bot combining deterministic Stage 1 AutoMod with Gemini Stage 2 LLM evaluation. Silent on install and alert-only by default.">
+  <meta name="theme-color" content="#090b0f">
+  <link rel="canonical" href="https://0ttr.com/sentinel/">
+  <link rel="alternate" hreflang="en" href="https://0ttr.com/sentinel/">
+  <link rel="alternate" hreflang="x-default" href="https://0ttr.com/sentinel/">
+  <link rel="icon" href="../assets/favicon-32x32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="0ttr">
+  <meta property="og:url" content="https://0ttr.com/sentinel/">
+  <meta property="og:title" content="Sentinel: Two-stage Discord moderation bot | 0ttr">
+  <meta property="og:description" content="Sentinel is a two-stage Discord moderation bot combining deterministic Stage 1 AutoMod with Gemini Stage 2 LLM evaluation. Silent on install and alert-only by default.">
+  <meta property="og:image" content="https://0ttr.com/assets/og-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sentinel Discord moderation bot by 0ttr">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sentinel: Two-stage Discord moderation bot | 0ttr">
+  <meta name="twitter:description" content="Sentinel is a two-stage Discord moderation bot combining deterministic Stage 1 AutoMod with Gemini Stage 2 LLM evaluation. Silent on install and alert-only by default.">
+  <meta name="twitter:image" content="https://0ttr.com/assets/og-card.jpg">
+  <meta name="twitter:image:alt" content="Sentinel Discord moderation bot by 0ttr">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="sentinel.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Sentinel",
+        "applicationCategory": "CommunicationApplication",
+        "operatingSystem": "Discord",
+        "inLanguage": "en",
+        "url": "https://0ttr.com/sentinel/",
+        "codeRepository": "https://github.com/0ttr-hq/sentinel",
+        "installUrl": "https://discord.com/oauth2/authorize?client_id=1586271449545711689&permissions=1099511720966&integration_type=0&scope=bot+applications.commands",
+        "description": "Two-stage Discord moderation bot combining deterministic Stage 1 AutoMod with Gemini Stage 2 LLM rule evaluation, DM appeals, and moderator accuracy tracking. Silent on install and alert-only by default.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Sentinel Free",
+            "price": "0",
+            "priceCurrency": "USD",
+            "url": "https://discord.com/oauth2/authorize?client_id=1586271449545711689&permissions=1099511720966&integration_type=0&scope=bot+applications.commands"
+          },
+          {
+            "@type": "Offer",
+            "name": "Sentinel Pro",
+            "price": "9.99",
+            "priceCurrency": "USD",
+            "url": "https://0ttr.com/sentinel/#pricing"
+          },
+          {
+            "@type": "Offer",
+            "name": "Sentinel Enterprise",
+            "price": "49.99",
+            "priceCurrency": "USD",
+            "url": "https://0ttr.com/sentinel/#pricing"
+          }
+        ],
+        "author": {
+          "@type": "Organization",
+          "name": "0ttr",
+          "url": "https://0ttr.com"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://0ttr.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Sentinel", "item": "https://0ttr.com/sentinel/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="../">
+        <img class="brand-mark" src="../assets/0ttr-mark.svg" width="36" height="36" alt="">
+        <span class="brand-name">0ttr</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="../#work">Work</a>
+        <a href="../holt/">Holt</a>
+        <a href="./" aria-current="page">Sentinel</a>
+        <a href="../blog/">Blog</a>
+        <a href="../#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="sentinel-title">
+        <h1 id="sentinel-title">Two-stage Discord moderation, alert-only by default.</h1>
+        <p class="lead">
+          Sentinel combines deterministic Stage 1 AutoMod filters with Gemini Stage 2 LLM rule evaluation. It stays silent on install until an admin configures it, and starts in alert-only mode so your moderators stay in control.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1586271449545711689&amp;permissions=1099511720966&amp;integration_type=0&amp;scope=bot+applications.commands">Add to Discord</a>
+          <a class="btn btn-secondary" href="#pricing">View plans</a>
+          <a class="btn btn-secondary" href="https://github.com/0ttr-hq/sentinel">GitHub</a>
+        </div>
+      </section>
+
+      <hr class="ripple" aria-hidden="true">
+
+      <section class="section" id="features" aria-labelledby="features-heading">
+        <h2 id="features-heading">How Sentinel works</h2>
+        <ul class="work-grid">
+          <li class="card">
+            <div class="card-head">
+              <h3>Silent on first install</h3>
+              <span class="tag tag-cyan">Safe defaults</span>
+            </div>
+            <p>Adding Sentinel does nothing visible in your server. Moderation stays inactive until an administrator runs <code class="inline-code">/setup mod_log:#channel</code>.</p>
+          </li>
+          <li class="card">
+            <div class="card-head">
+              <h3>Alert-only by default</h3>
+              <span class="tag tag-cyan">Review first</span>
+            </div>
+            <p>Flagged messages post review embeds to your mod log with Delete, Warn, Ban, and Ignore buttons. Automatic action is opt-in with <code class="inline-code">/config mode auto</code>.</p>
+          </li>
+          <li class="card">
+            <div class="card-head">
+              <h3>Stage 1 deterministic AutoMod</h3>
+              <span class="tag tag-cyan">Pipeline</span>
+            </div>
+            <p>Fast rule-based filters catch spam, links, Discord invites, mass mentions, and raid patterns before any LLM call runs. Unlimited on every tier.</p>
+          </li>
+          <li class="card">
+            <div class="card-head">
+              <h3>Stage 2 Gemini LLM evaluation</h3>
+              <span class="tag tag-cyan">Pipeline</span>
+            </div>
+            <p>Evaluates subtle rule violations against your server rules using recent channel context, catching issues that static keyword lists miss.</p>
+          </li>
+          <li class="card">
+            <div class="card-head">
+              <h3>Appeals workflow</h3>
+              <span class="tag tag-coral">Moderation</span>
+            </div>
+            <p>Actioned members receive a DM appeal button. Moderators handle appeals directly with Uphold, Reverse, and Reduce controls.</p>
+          </li>
+          <li class="card">
+            <div class="card-head">
+              <h3>Feedback and accuracy tracking</h3>
+              <span class="tag tag-coral">Reporting</span>
+            </div>
+            <p>Moderator button clicks on review embeds record feedback, and <code class="inline-code">/stats</code> reports moderation accuracy over time.</p>
+          </li>
+        </ul>
+      </section>
+
+      <hr class="ripple" aria-hidden="true">
+
+      <section class="section" id="setup" aria-labelledby="setup-heading">
+        <h2 id="setup-heading">Setup</h2>
+        <ol class="setup-steps">
+          <li><span>Invite Sentinel to your Discord server using the <a href="https://discord.com/oauth2/authorize?client_id=1586271449545711689&amp;permissions=1099511720966&amp;integration_type=0&amp;scope=bot+applications.commands">Discord authorize link</a>.</span></li>
+          <li><span>Run <code class="inline-code">/setup mod_log:#channel</code> as an admin to choose where review embeds and audit logs post.</span></li>
+          <li><span>Review flagged messages in alert-only mode, or opt in to automatic enforcement with <code class="inline-code">/config mode auto</code>.</span></li>
+          <li><span>Check accuracy with <code class="inline-code">/stats</code> and inspect or upgrade your plan with <code class="inline-code">/plan</code>.</span></li>
+        </ol>
+        <p class="source-note">
+          Sentinel is open source. Read the code, check permissions, or open an issue on <a href="https://github.com/0ttr-hq/sentinel">github.com/0ttr-hq/sentinel</a>.
+        </p>
+      </section>
+
+      <hr class="ripple" aria-hidden="true">
+
+      <section class="section" id="pricing" aria-labelledby="pricing-heading">
+        <h2 id="pricing-heading">Plans</h2>
+        <ul class="pricing-grid">
+          <li class="price-card price-card-featured">
+            <div class="card-head">
+              <h3>Free</h3>
+              <span class="tag tag-cyan">Starter</span>
+            </div>
+            <div class="price-figure">$0/mo</div>
+            <p class="price-sub">No card required</p>
+            <p>Full moderation pipeline for small and mid-sized communities.</p>
+            <ul class="price-list">
+              <li>1,000 LLM evaluations/day</li>
+              <li>Unlimited Stage 1 AutoMod</li>
+              <li>All moderation commands</li>
+              <li>Appeals and audit log</li>
+            </ul>
+            <div class="price-cta">
+              <a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1586271449545711689&amp;permissions=1099511720966&amp;integration_type=0&amp;scope=bot+applications.commands">Add to Discord</a>
+            </div>
+          </li>
+          <li class="price-card">
+            <div class="card-head">
+              <h3>Pro</h3>
+              <span class="tag tag-coral">Paid</span>
+            </div>
+            <div class="price-figure">$9.99/mo</div>
+            <p class="price-sub">Per account</p>
+            <p>Higher daily LLM evaluation limits for active servers.</p>
+            <ul class="price-list">
+              <li>10,000 LLM evaluations/day</li>
+              <li>Unlimited Stage 1 AutoMod</li>
+              <li>Everything in Free</li>
+            </ul>
+            <div class="price-cta">
+              <a class="btn btn-secondary" href="mailto:hello@0ttr.com?subject=Sentinel%20Pro">Email to upgrade</a>
+            </div>
+          </li>
+          <li class="price-card">
+            <div class="card-head">
+              <h3>Enterprise</h3>
+              <span class="tag tag-coral">Paid</span>
+            </div>
+            <div class="price-figure">$49.99/mo</div>
+            <p class="price-sub">Per account</p>
+            <p>High-volume daily LLM evaluation capacity for large communities.</p>
+            <ul class="price-list">
+              <li>100,000 LLM evaluations/day</li>
+              <li>Unlimited Stage 1 AutoMod</li>
+              <li>Everything in Pro</li>
+            </ul>
+            <div class="price-cta">
+              <a class="btn btn-secondary" href="mailto:hello@0ttr.com?subject=Sentinel%20Enterprise">Email to upgrade</a>
+            </div>
+          </li>
+        </ul>
+        <p class="upgrade-note">
+          To upgrade, run <code class="inline-code">/plan</code> in Discord or email <a href="mailto:hello@0ttr.com">hello@0ttr.com</a>.
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>0ttr, 2026</span>
+    </footer>
+  </div>
+</body>
+</html>
