@@ -3,26 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Holt: memory engine for AI agents | 0ttr</title>
-  <meta name="description" content="Holt is a single-binary Go memory engine for AI agents with SQLite FTS5, optional Ollama vectors, built-in MCP server, and nightly distillation.">
+  <title>Holt: SQLite &amp; MCP memory service for AI agents | 0ttr</title>
+  <meta name="description" content="Holt is a zero-dependency Go AI agent memory service. Single static binary with SQLite FTS5, vector search, built-in MCP memory server, and hosted Holt Cloud.">
   <meta name="theme-color" content="#090b0f">
   <link rel="canonical" href="https://0ttr.com/holt/">
+  <link rel="alternate" hreflang="en" href="https://0ttr.com/holt/">
+  <link rel="alternate" hreflang="x-default" href="https://0ttr.com/holt/">
   <link rel="icon" href="../assets/favicon-32x32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="0ttr">
   <meta property="og:url" content="https://0ttr.com/holt/">
-  <meta property="og:title" content="Holt: memory engine for AI agents">
-  <meta property="og:description" content="Single-binary Go memory engine for AI agents with SQLite FTS5, Ollama vector hybrid search, and MCP server.">
+  <meta property="og:title" content="Holt: SQLite &amp; MCP memory service for AI agents | 0ttr">
+  <meta property="og:description" content="Holt is a zero-dependency Go AI agent memory service. Single static binary with SQLite FTS5, vector search, built-in MCP memory server, and hosted Holt Cloud.">
   <meta property="og:image" content="https://0ttr.com/assets/og-card.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Holt memory engine for AI agents by 0ttr">
+  <meta property="og:image:alt" content="Holt memory service for AI agents by 0ttr">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Holt: memory engine for AI agents">
-  <meta name="twitter:description" content="Single-binary Go memory engine for AI agents with SQLite FTS5, Ollama vector hybrid search, and MCP server.">
+  <meta name="twitter:title" content="Holt: SQLite &amp; MCP memory service for AI agents | 0ttr">
+  <meta name="twitter:description" content="Holt is a zero-dependency Go AI agent memory service. Single static binary with SQLite FTS5, vector search, built-in MCP memory server, and hosted Holt Cloud.">
   <meta name="twitter:image" content="https://0ttr.com/assets/og-card.jpg">
-  <meta name="twitter:image:alt" content="Holt memory engine for AI agents by 0ttr">
+  <meta name="twitter:image:alt" content="Holt memory service for AI agents by 0ttr">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="holt.css">
   <script type="application/ld+json">
@@ -34,10 +37,44 @@
         "name": "Holt",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "Linux, macOS",
+        "inLanguage": "en",
+        "softwareRequirements": "Go (for building from source)",
         "url": "https://0ttr.com/holt/",
+        "sameAs": "https://holt.0ttr.com/",
+        "codeRepository": "https://github.com/0ttr-hq/holt",
         "downloadUrl": "https://github.com/0ttr-hq/holt",
         "license": "https://opensource.org/licenses/MIT",
-        "description": "Zero-dependency Go memory engine for AI agents with SQLite FTS5, Ollama vector hybrid search, built-in MCP server, and nightly distillation.",
+        "description": "Zero-dependency Go AI agent memory service with SQLite FTS5, Ollama vector hybrid search, built-in MCP memory server, nightly distillation, and hosted Holt Cloud.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Self-Hosted (MIT)",
+            "price": "0",
+            "priceCurrency": "USD",
+            "url": "https://github.com/0ttr-hq/holt"
+          },
+          {
+            "@type": "Offer",
+            "name": "Holt Cloud Free",
+            "price": "0",
+            "priceCurrency": "USD",
+            "url": "https://holt-cloud.0ttr.com/signup"
+          },
+          {
+            "@type": "Offer",
+            "name": "Holt Cloud Pro",
+            "price": "29",
+            "priceCurrency": "USD",
+            "url": "https://holt-cloud.0ttr.com/signup"
+          },
+          {
+            "@type": "Offer",
+            "name": "Holt Cloud Team",
+            "price": "99",
+            "priceCurrency": "USD",
+            "url": "https://holt-cloud.0ttr.com/signup"
+          }
+        ],
         "author": {
           "@type": "Organization",
           "name": "0ttr",
@@ -77,10 +114,10 @@
       <section class="hero" aria-labelledby="holt-title">
         <h1 id="holt-title">Durable memory for AI agents, in one Go binary.</h1>
         <p class="lead">
-          Holt gives your agents fast SQLite FTS5 and vector search, two-phase recall, a built-in MCP server, and nightly distillation. Self-host under MIT. A hosted option is being considered.
+          Holt is an AI agent memory service with SQLite FTS5, optional Ollama vector search, two-phase recall, a built-in MCP server, and nightly distillation. Self-host under MIT or use hosted <a href="https://holt-cloud.0ttr.com/">Holt Cloud</a>.
         </p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="https://github.com/0ttr-hq/holt">Get started</a>
+          <a class="btn btn-primary" href="https://holt-cloud.0ttr.com/signup">Try Holt Cloud</a>
           <a class="btn btn-secondary" href="docs/">Read the docs</a>
           <a class="btn btn-secondary" href="https://github.com/0ttr-hq/holt">GitHub (MIT)</a>
         </div>
@@ -117,14 +154,14 @@
               <h3>Built-in MCP server</h3>
               <span class="tag tag-cyan">JSON-RPC 2.0</span>
             </div>
-            <p>Connect Claude Code, Codex, Hermes, or any MCP client over stdio with five built-in tools and explicit write gating.</p>
+            <p>Connect Claude Code, Codex, Hermes, or any MCP client over stdio or HTTP with built-in memory tools and explicit write gating.</p>
           </li>
           <li class="card">
             <div class="card-head">
-              <h3>Nightly distillation and LoRA</h3>
+              <h3>Nightly distillation</h3>
               <span class="tag tag-coral">Consolidation</span>
             </div>
-            <p>Merge near-duplicates, condense verbose notes, decay stale access scores, and export high-signal memories for QLoRA adapter training.</p>
+            <p>Deduplicate overlapping notes, link stale claims, and archive previous versions to history without overwriting facts.</p>
           </li>
           <li class="card">
             <div class="card-head">
@@ -147,7 +184,7 @@ CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o holt ./cmd/holt
 export MEMORY_SERVICE_TOKEN="$(openssl rand -base64 32)"
 ./holt serve</code></pre>
         <p class="lead" style="margin-top: 1.1rem; font-size: 0.98rem;">
-          Need Docker, systemd, or Caddy TLS? See the <a href="docs/#self-hosting">self-hosting guide</a> and <a href="docs/#api">API reference</a>.
+          Need Docker, systemd, or Caddy TLS? See the <a href="docs/#self-hosting">self-hosting guide</a> and <a href="docs/#api">API reference</a>. You can also visit <a href="https://holt.0ttr.com/">holt.0ttr.com</a>, open hosted <a href="https://holt-cloud.0ttr.com/">Holt Cloud</a>, or read the <a href="../blog/holt-memory-architecture">Holt memory architecture post</a>.
         </p>
       </section>
 
@@ -165,8 +202,8 @@ export MEMORY_SERVICE_TOKEN="$(openssl rand -base64 32)"
             <p>Run Holt on your own laptop, server, or container cluster with full source code.</p>
             <ul class="price-list">
               <li>Single-tenant mode with bearer auth</li>
-              <li>HTTP API and MCP server</li>
-              <li>Nightly distill and LoRA suite</li>
+              <li>HTTP API and built-in MCP server</li>
+              <li>Nightly deduplication and archival</li>
               <li>SQLite WAL snapshot sync</li>
             </ul>
             <div class="price-cta">
@@ -175,36 +212,53 @@ export MEMORY_SERVICE_TOKEN="$(openssl rand -base64 32)"
           </li>
           <li class="price-card price-card-featured">
             <div class="card-head">
-              <h3>Hosted Free</h3>
-              <span class="tag tag-coral">Coming soon</span>
+              <h3>Holt Cloud Free</h3>
+              <span class="tag tag-cyan">Hosted</span>
             </div>
-            <div class="price-figure">$0</div>
-            <p>Managed isolated memory bucket for personal agents and prototypes. A hosted option is being considered.</p>
+            <div class="price-figure">$0/month</div>
+            <p>Managed per-tenant SQLite memory on <a href="https://holt-cloud.0ttr.com/">Holt Cloud</a> for personal agents and prototypes.</p>
             <ul class="price-list">
-              <li>Isolated per-tenant SQLite database</li>
-              <li>Up to 1,000 memories and 60 req/min</li>
-              <li>HTTPS endpoint and hashed API keys</li>
-              <li>No infrastructure to maintain</li>
+              <li>1 agent and 1,000 memories</li>
+              <li>Up to 10 MB storage</li>
+              <li>100 requests a day</li>
+              <li>HTTPS API and MCP over HTTP</li>
             </ul>
             <div class="price-cta">
-              <a class="btn btn-secondary" href="mailto:hello@0ttr.com?subject=Holt%20Hosted%20Interest">Register interest</a>
+              <a class="btn btn-primary" href="https://holt-cloud.0ttr.com/signup">Start free</a>
             </div>
           </li>
           <li class="price-card">
             <div class="card-head">
-              <h3>Hosted Pro</h3>
-              <span class="tag tag-coral">Waitlist</span>
+              <h3>Holt Cloud Pro</h3>
+              <span class="tag tag-coral">Hosted</span>
             </div>
-            <div class="price-figure">Waitlist</div>
-            <p>Higher quotas, higher request limits, and automated backups for production agents.</p>
+            <div class="price-figure">$29/month</div>
+            <p>Higher quotas and storage for multi-agent setups and production workflows.</p>
             <ul class="price-list">
-              <li>Expanded memory and request quotas</li>
-              <li>Multiple API keys per organization</li>
-              <li>Automated WAL snapshot backups</li>
-              <li>Billing opens after early feedback</li>
+              <li>10 agents and unlimited memories</li>
+              <li>Up to 2 GB storage</li>
+              <li>10,000 requests a day</li>
+              <li>Isolated SQLite with daily snapshots</li>
             </ul>
             <div class="price-cta">
-              <a class="btn btn-secondary" href="mailto:hello@0ttr.com?subject=Holt%20Pro%20Waitlist">Join the Pro waitlist</a>
+              <a class="btn btn-secondary" href="https://holt-cloud.0ttr.com/signup">Sign up for Pro</a>
+            </div>
+          </li>
+          <li class="price-card">
+            <div class="card-head">
+              <h3>Holt Cloud Team</h3>
+              <span class="tag tag-coral">Hosted</span>
+            </div>
+            <div class="price-figure">$99/month</div>
+            <p>Shared AI agent memory for larger teams and high-volume agent fleets.</p>
+            <ul class="price-list">
+              <li>Unlimited agents and unlimited memories</li>
+              <li>Up to 10 GB storage</li>
+              <li>100,000 requests a day</li>
+              <li>Isolated SQLite with daily snapshots</li>
+            </ul>
+            <div class="price-cta">
+              <a class="btn btn-secondary" href="https://holt-cloud.0ttr.com/signup">Sign up for Team</a>
             </div>
           </li>
         </ul>

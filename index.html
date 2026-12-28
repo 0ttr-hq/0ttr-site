@@ -7,19 +7,22 @@
   <meta name="description" content="0ttr is Ally Piechowski's small software and games studio, building tools, games, and open-source projects with a team of AI agents.">
   <meta name="theme-color" content="#090b0f">
   <link rel="canonical" href="https://0ttr.com/">
+  <link rel="alternate" hreflang="en" href="https://0ttr.com/">
+  <link rel="alternate" hreflang="x-default" href="https://0ttr.com/">
   <link rel="icon" href="assets/favicon-32x32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="0ttr">
   <meta property="og:url" content="https://0ttr.com/">
-  <meta property="og:title" content="0ttr">
+  <meta property="og:title" content="0ttr: a small software and games studio">
   <meta property="og:description" content="0ttr is Ally Piechowski's small software and games studio, building tools, games, and open-source projects with a team of AI agents.">
   <meta property="og:image" content="https://0ttr.com/assets/og-card.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="0ttr: a small software and games studio">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="0ttr">
+  <meta name="twitter:title" content="0ttr: a small software and games studio">
   <meta name="twitter:description" content="0ttr is Ally Piechowski's small software and games studio, building tools, games, and open-source projects with a team of AI agents.">
   <meta name="twitter:image" content="https://0ttr.com/assets/og-card.jpg">
   <meta name="twitter:image:alt" content="0ttr: a small software and games studio">
@@ -28,16 +31,34 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "0ttr",
-    "url": "https://0ttr.com",
-    "logo": "https://0ttr.com/assets/0ttr-logo.png",
-    "description": "A small software and games studio founded by Ally Piechowski.",
-    "founder": {
-      "@type": "Person",
-      "name": "Ally Piechowski"
-    },
-    "email": "hello@0ttr.com"
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://0ttr.com/#organization",
+        "name": "0ttr",
+        "url": "https://0ttr.com",
+        "logo": "https://0ttr.com/assets/0ttr-logo.png",
+        "description": "A small software and games studio founded by Ally Piechowski.",
+        "founder": {
+          "@type": "Person",
+          "name": "Ally Piechowski"
+        },
+        "email": "hello@0ttr.com",
+        "sameAs": [
+          "https://github.com/0ttr-hq"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://0ttr.com/#website",
+        "name": "0ttr",
+        "url": "https://0ttr.com/",
+        "inLanguage": "en",
+        "publisher": {
+          "@id": "https://0ttr.com/#organization"
+        }
+      }
+    ]
   }
   </script>
 </head>
@@ -94,7 +115,7 @@
               <h3><a href="holt/">Holt</a></h3>
               <span class="tag tag-cyan">Open source</span>
             </div>
-            <p>Shared memory engine for AI agents. SQLite FTS5 plus vector search, built-in MCP server, and multi-tenant isolation.</p>
+            <p>AI agent memory service built on SQLite FTS5, vector search, and a built-in MCP server. Self-host under MIT, explore <a href="https://holt.0ttr.com/">holt.0ttr.com</a>, or use hosted <a href="https://holt-cloud.0ttr.com/">Holt Cloud</a>.</p>
           </li>
           <li class="card">
             <div class="card-head">
