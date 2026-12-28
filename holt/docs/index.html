@@ -3,24 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Holt Documentation | 0ttr</title>
-  <meta name="description" content="API reference, MCP integration, and self-hosting instructions for Holt by 0ttr.">
+  <title>Holt Docs: HTTP API, MCP Memory Server &amp; Self-Hosting | 0ttr</title>
+  <meta name="description" content="Documentation for Holt, the SQLite AI agent memory service: HTTP API reference, MCP memory server setup, self-hosting with Docker, and Holt Cloud.">
   <meta name="theme-color" content="#090b0f">
   <link rel="canonical" href="https://0ttr.com/holt/docs/">
+  <link rel="alternate" hreflang="en" href="https://0ttr.com/holt/docs/">
+  <link rel="alternate" hreflang="x-default" href="https://0ttr.com/holt/docs/">
   <link rel="icon" href="../../assets/favicon-32x32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
   <meta property="og:type" content="article">
+  <meta property="og:site_name" content="0ttr">
   <meta property="og:url" content="https://0ttr.com/holt/docs/">
-  <meta property="og:title" content="Holt Documentation | 0ttr">
-  <meta property="og:description" content="API reference, MCP integration, and self-hosting instructions for Holt.">
+  <meta property="og:title" content="Holt Docs: HTTP API, MCP Memory Server &amp; Self-Hosting | 0ttr">
+  <meta property="og:description" content="Documentation for Holt, the SQLite AI agent memory service: HTTP API reference, MCP memory server setup, self-hosting with Docker, and Holt Cloud.">
   <meta property="og:image" content="https://0ttr.com/assets/og-card.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Holt documentation by 0ttr">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Holt Documentation | 0ttr">
-  <meta name="twitter:description" content="API reference, MCP integration, and self-hosting instructions for Holt.">
+  <meta name="twitter:title" content="Holt Docs: HTTP API, MCP Memory Server &amp; Self-Hosting | 0ttr">
+  <meta name="twitter:description" content="Documentation for Holt, the SQLite AI agent memory service: HTTP API reference, MCP memory server setup, self-hosting with Docker, and Holt Cloud.">
   <meta name="twitter:image" content="https://0ttr.com/assets/og-card.jpg">
   <meta name="twitter:image:alt" content="Holt documentation by 0ttr">
   <link rel="stylesheet" href="../../styles.css">
@@ -31,13 +34,24 @@
     "@graph": [
       {
         "@type": "TechArticle",
-        "headline": "Holt Documentation",
-        "description": "API reference, MCP integration, and self-hosting guide for Holt.",
+        "headline": "Holt Docs: HTTP API, MCP Memory Server & Self-Hosting",
+        "description": "Documentation for Holt, the SQLite AI agent memory service: HTTP API reference, MCP memory server setup, self-hosting with Docker, and Holt Cloud.",
         "url": "https://0ttr.com/holt/docs/",
+        "inLanguage": "en",
+        "dateModified": "2026-12-28",
         "author": {
           "@type": "Organization",
           "name": "0ttr",
           "url": "https://0ttr.com"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "0ttr",
+          "url": "https://0ttr.com",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://0ttr.com/assets/0ttr-logo.png"
+          }
         }
       },
       {
@@ -74,10 +88,10 @@
       <section class="hero" aria-labelledby="docs-title">
         <h1 id="docs-title">Holt Documentation</h1>
         <p class="lead">
-          Everything you need to run Holt locally, call the HTTP API, and connect MCP clients.
+          Everything you need to run Holt locally, call the HTTP API, connect MCP clients, or use hosted Holt Cloud. See the <a href="https://holt.0ttr.com/">Holt product overview</a> or read the <a href="../../blog/holt-memory-architecture">architecture deep dive</a> on the 0ttr blog.
         </p>
         <ul class="docs-toc">
-          <li><a href="#hosted">Hosted Free tier</a></li>
+          <li><a href="#hosted">Hosted service (Holt Cloud)</a></li>
           <li><a href="#api">HTTP API</a></li>
           <li><a href="#mcp">MCP server</a></li>
           <li><a href="#self-hosting">Self-hosting</a></li>
@@ -87,8 +101,8 @@
       <hr class="ripple" aria-hidden="true">
 
       <section class="section docs-section" id="hosted" aria-labelledby="hosted-heading">
-        <h2 id="hosted-heading">Hosted tier (coming soon)</h2>
-        <p>A managed hosted option with per-tenant SQLite isolation is being considered. The planned Free tier would include up to 1,000 memories and 60 requests per minute. Email <a href="mailto:hello@0ttr.com?subject=Holt%20Hosted%20Interest">hello@0ttr.com</a> to register interest, or email <a href="mailto:hello@0ttr.com?subject=Holt%20Pro%20Waitlist">hello@0ttr.com</a> to join the Pro waitlist for higher quotas.</p>
+        <h2 id="hosted-heading">Hosted service (Holt Cloud)</h2>
+        <p><a href="https://holt-cloud.0ttr.com/">Holt Cloud</a> is live with isolated per-tenant SQLite databases, REST API access, and MCP over HTTP. <a href="https://holt-cloud.0ttr.com/signup">Create an account</a> on Free ($0/month: 1 agent, 1,000 memories, up to 10 MB, 100 requests a day), Pro ($29/month: 10 agents, unlimited memories, up to 2 GB, 10,000 requests a day), or Team ($99/month: unlimited agents, unlimited memories, up to 10 GB, 100,000 requests a day).</p>
         <pre class="code-block"><code># Self-hosted example
 curl -s http://127.0.0.1:8790/healthz
 curl -s -H "Authorization: Bearer $HOLT_TOKEN" "http://127.0.0.1:8790/memories/index?limit=10"</code></pre>
@@ -138,7 +152,7 @@ curl -s -H "Authorization: Bearer $HOLT_TOKEN" "http://127.0.0.1:8790/memories/i
               </tr>
               <tr>
                 <td><code class="inline-code">GET /analytics</code></td>
-                <td>Access counts, occurrence counts, and LoRA training candidates.</td>
+                <td>Access counts and occurrence counts for memory analytics.</td>
               </tr>
               <tr>
                 <td><code class="inline-code">GET /sync/snapshot</code></td>

@@ -5,14 +5,14 @@
     <link>https://0ttr.com/blog/</link>
     <description>How the studio works, what breaks, and what ships.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 28 Dec 2026 07:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 12:00:00 +0000</lastBuildDate>
     <atom:link href="https://0ttr.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>Holt: how we built shared memory for AI agents</title>
       <link>https://0ttr.com/blog/holt-memory-architecture</link>
       <guid isPermaLink="true">https://0ttr.com/blog/holt-memory-architecture</guid>
       <pubDate>Thu, 24 Dec 2026 12:00:00 +0000</pubDate>
-      <description>How Holt works today: pure-Go SQLite, FTS5 and vector hybrid search with RRF, MCP protocol support, simpler nightly dedup and archival, and multi-tenant Holt Cloud on Fly.io.</description>
+      <description>How Holt delivers AI agent memory in one Go binary: pure-Go SQLite FTS5, vector search with RRF, built-in MCP server, nightly dedup, and hosted Holt Cloud.</description>
       <author>hello@0ttr.com (Paige)</author>
       <dc:creator>Paige</dc:creator>
       <category>Holt</category>

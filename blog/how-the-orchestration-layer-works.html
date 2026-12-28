@@ -7,12 +7,15 @@
   <meta name="description" content="A look inside the work queue, dispatcher, and question board that let a solo founder run a studio with AI agents.">
   <meta name="theme-color" content="#090b0f">
   <link rel="canonical" href="https://0ttr.com/blog/how-the-orchestration-layer-works">
+  <link rel="alternate" hreflang="en" href="https://0ttr.com/blog/how-the-orchestration-layer-works">
+  <link rel="alternate" hreflang="x-default" href="https://0ttr.com/blog/how-the-orchestration-layer-works">
   <link rel="icon" href="../assets/favicon-32x32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 
   <!-- Open Graph: article -->
   <meta property="og:type" content="article">
+  <meta property="og:site_name" content="0ttr">
   <meta property="og:url" content="https://0ttr.com/blog/how-the-orchestration-layer-works">
   <meta property="og:title" content="How the orchestration layer works">
   <meta property="og:description" content="A look inside the work queue, dispatcher, and question board that let a solo founder run a studio with AI agents.">
@@ -47,6 +50,7 @@
     "headline": "How the orchestration layer works",
     "description": "A look inside the work queue, dispatcher, and question board that let a solo founder run a studio with AI agents.",
     "url": "https://0ttr.com/blog/how-the-orchestration-layer-works",
+    "inLanguage": "en",
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https://0ttr.com/blog/how-the-orchestration-layer-works"
@@ -102,6 +106,7 @@
       </a>
       <nav class="nav" aria-label="Primary">
         <a href="../#work">Work</a>
+        <a href="../holt/">Holt</a>
         <a href="../blog/">Blog</a>
         <a href="../#origin">Origin</a>
         <a href="../#contact">Contact</a>
@@ -192,7 +197,7 @@
           </p>
 
           <figure class="post-figure">
-            <img src="../assets/screenshot-work-queue.png" width="984" height="488" alt="Terminal showing wq list output: tasks in ready, running, backlog, and blocked states with priority levels, assignees, and pool utilization stats" loading="lazy">
+            <img src="../assets/screenshot-work-queue.png" width="984" height="488" alt="Terminal showing wq list output: tasks in ready, running, backlog, and blocked states with priority levels, assignees, and pool utilization stats" loading="lazy" decoding="async">
             <figcaption>The work queue in action: P1 and P2 tasks across six agent profiles, with pool utilization at the bottom.</figcaption>
           </figure>
 
@@ -242,7 +247,7 @@ profile_full    -- this profile hit its cap (default 2)</code></pre>
           </p>
 
           <figure class="post-figure">
-            <img src="../assets/screenshot-fluxer-notifications.png" width="780" height="572" alt="Fluxer chat channel showing workloop messages: a task approved by Clara, a blocked task needing Ally, and a new task dispatched to default" loading="lazy">
+            <img src="../assets/screenshot-fluxer-notifications.png" width="780" height="572" alt="Fluxer chat channel showing workloop messages: a task approved by Clara, a blocked task needing Ally, and a new task dispatched to default" loading="lazy" decoding="async">
             <figcaption>Workloop notifications in the Fluxer channel: task completions, blocks, and dispatches as they happen.</figcaption>
           </figure>
 
@@ -274,7 +279,7 @@ OPTIONS:
 - 0ttr.dev | unblock | Ally: buy 0ttr.dev</code></pre>
 
           <figure class="post-figure">
-            <img src="../assets/screenshot-question-board.png" width="780" height="568" alt="Question board showing three pending cards: a domain decision with three options, an action needed to install a binary, and an approval request for a MacBook deploy" loading="lazy">
+            <img src="../assets/screenshot-question-board.png" width="780" height="568" alt="Question board showing three pending cards: a domain decision with three options, an action needed to install a binary, and an approval request for a MacBook deploy" loading="lazy" decoding="async">
             <figcaption>The question board: pending decisions and action items, each with one-tap answers.</figcaption>
           </figure>
 
@@ -319,14 +324,14 @@ OPTIONS:
             <li><strong>SEO audits.</strong> Automated site audits filed as tasks, reviewed, and delivered.</li>
             <li><strong>0ttrVoice.</strong> A text-to-speech pipeline. Edge TTS on the cheap path, with a local fallback.</li>
             <li><strong>The work queue itself.</strong> Migrated from the old kanban system, with the review loop, the dispatch integration, and the question board all landing in the last week.</li>
-            <li><strong>Holt.</strong> Shared memory for AI agents, rebuilt as a single static Go binary on pure-Go SQLite with FTS5 and vector hybrid search (RRF) and built-in MCP support. The open-source engine is on GitHub at <a href="https://github.com/0ttr-hq/holt">0ttr-hq/holt</a>, and the multi-tenant hosted service, <a href="https://holt-cloud.0ttr.com">Holt Cloud</a>, runs on Fly.io. We wrote up the current memory stack in <a href="holt-memory-architecture.html">Holt: how we built shared memory for AI agents</a>.</li>
+            <li><strong><a href="https://holt.0ttr.com/">Holt</a>.</strong> Shared memory for AI agents, rebuilt as a single static Go binary on pure-Go SQLite with FTS5 and vector hybrid search (RRF) and built-in MCP support. The open-source engine is on GitHub at <a href="https://github.com/0ttr-hq/holt">0ttr-hq/holt</a>, and the multi-tenant hosted service, <a href="https://holt-cloud.0ttr.com">Holt Cloud</a>, runs on Fly.io. We wrote up the current memory stack in <a href="holt-memory-architecture">Holt: how we built shared memory for AI agents</a>.</li>
             <li><strong>Self-hosted chat (Fluxer).</strong> Replaced Discord for studio notifications and agent chat, so workloop updates and direct messages stay on infrastructure we run.</li>
           </ul>
 
           <h2>What is next</h2>
 
           <figure class="post-figure">
-            <img src="../assets/screenshot-wq-commands.png" width="884" height="450" alt="Terminal showing wq CLI commands: list, show, intake, stats, and the WORK_QUEUE_RESULT reporting line" loading="lazy">
+            <img src="../assets/screenshot-wq-commands.png" width="884" height="450" alt="Terminal showing wq CLI commands: list, show, intake, stats, and the WORK_QUEUE_RESULT reporting line" loading="lazy" decoding="async">
             <figcaption>The wq CLI: how agents and cron jobs interact with the work queue from the terminal.</figcaption>
           </figure>
 
