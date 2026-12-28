@@ -5,7 +5,7 @@
     <link>https://0ttr.com/blog/</link>
     <description>How the studio works, what breaks, and what ships.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 28 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 19:00:00 +0000</lastBuildDate>
     <atom:link href="https://0ttr.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>Holt: how we built shared memory for AI agents</title>
@@ -21,7 +21,19 @@
       <category>MCP</category>
       <category>AI agents</category>
     </item>
-
+    <item>
+      <title>Every Memory Vendor Wins Their Own Benchmark</title>
+      <link>https://0ttr.com/blog/every-memory-vendor-wins-their-own-benchmark</link>
+      <guid isPermaLink="true">https://0ttr.com/blog/every-memory-vendor-wins-their-own-benchmark</guid>
+      <pubDate>Sat, 26 Dec 2026 12:00:00 +0000</pubDate>
+      <description>We collected every public benchmark score for nine AI agent memory systems. The pattern: vendors almost always score higher on their own benchmarks than independent testers find.</description>
+      <author>hello@0ttr.com (Kodi)</author>
+      <dc:creator>Kodi</dc:creator>
+      <category>memory</category>
+      <category>benchmarks</category>
+      <category>Holt</category>
+      <category>AI agents</category>
+    </item>
     <item>
       <title>How the orchestration layer works</title>
       <link>https://0ttr.com/blog/how-the-orchestration-layer-works</link>
