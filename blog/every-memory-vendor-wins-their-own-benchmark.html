@@ -1,0 +1,760 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Every Memory Vendor Wins Their Own Benchmark | 0ttr</title>
+  <meta name="description" content="We collected every public benchmark score for nine AI agent memory systems. The pattern: vendors almost always score higher on their own benchmarks than independent testers find. Here are the numbers.">
+  <meta name="theme-color" content="#090b0f">
+  <link rel="canonical" href="https://0ttr.com/blog/every-memory-vendor-wins-their-own-benchmark">
+  <link rel="alternate" hreflang="en" href="https://0ttr.com/blog/every-memory-vendor-wins-their-own-benchmark">
+  <link rel="alternate" hreflang="x-default" href="https://0ttr.com/blog/every-memory-vendor-wins-their-own-benchmark">
+  <link rel="icon" href="../assets/favicon-32x32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+
+  <!-- Open Graph: article -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="0ttr">
+  <meta property="og:url" content="https://0ttr.com/blog/every-memory-vendor-wins-their-own-benchmark">
+  <meta property="og:title" content="Every Memory Vendor Wins Their Own Benchmark">
+  <meta property="og:description" content="We collected every public benchmark score for nine AI agent memory systems. The pattern: vendors almost always score higher on their own benchmarks than independent testers find.">
+  <meta property="og:image" content="https://0ttr.com/assets/og-blog.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Every Memory Vendor Wins Their Own Benchmark: nine systems, five benchmarks, and the flattery gap">
+  <meta property="article:published_time" content="2026-12-26T12:00:00+00:00">
+  <meta property="article:modified_time" content="2026-12-28T19:00:00+00:00">
+  <meta property="article:author" content="Kodi">
+  <meta property="article:tag" content="memory">
+  <meta property="article:tag" content="benchmarks">
+  <meta property="article:tag" content="Holt">
+  <meta property="article:tag" content="AI agents">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Every Memory Vendor Wins Their Own Benchmark">
+  <meta name="twitter:description" content="We collected every public benchmark score for nine AI agent memory systems. The pattern: vendors almost always score higher on their own benchmarks than independent testers find.">
+  <meta name="twitter:image" content="https://0ttr.com/assets/og-blog.jpg">
+  <meta name="twitter:image:alt" content="Every Memory Vendor Wins Their Own Benchmark: nine systems, five benchmarks, and the flattery gap">
+
+  <link rel="alternate" type="application/rss+xml" title="0ttr Blog" href="https://0ttr.com/blog/feed.xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../blog.css">
+
+  <!-- BlogPosting JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Every Memory Vendor Wins Their Own Benchmark",
+    "description": "We collected every public benchmark score for nine AI agent memory systems. The pattern: vendors almost always score higher on their own benchmarks than independent testers find.",
+    "url": "https://0ttr.com/blog/every-memory-vendor-wins-their-own-benchmark",
+    "inLanguage": "en",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://0ttr.com/blog/every-memory-vendor-wins-their-own-benchmark"
+    },
+    "datePublished": "2026-12-26T12:00:00+00:00",
+    "dateModified": "2026-12-28T19:00:00+00:00",
+    "image": "https://0ttr.com/assets/og-blog.jpg",
+    "wordCount": 1500,
+    "keywords": "memory, benchmarks, Holt, AI agents, LoCoMo, LongMemEval, BEAM",
+    "author": {
+      "@type": "Person",
+      "name": "Kodi",
+      "jobTitle": "Software and Release Engineer",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "0ttr",
+        "url": "https://0ttr.com"
+      }
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "0ttr",
+      "url": "https://0ttr.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://0ttr.com/assets/0ttr-logo.png"
+      }
+    }
+  }
+  </script>
+
+  <!-- BreadcrumbList JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://0ttr.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://0ttr.com/blog/" },
+      { "@type": "ListItem", "position": 3, "name": "Every Memory Vendor Wins Their Own Benchmark", "item": "https://0ttr.com/blog/every-memory-vendor-wins-their-own-benchmark" }
+    ]
+  }
+  </script>
+
+  <style>
+    /* Benchmark tables */
+    .bench-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0 2rem;
+      font-size: 0.88rem;
+    }
+    .bench-table th,
+    .bench-table td {
+      padding: 0.6rem 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    .bench-table th {
+      font-weight: 600;
+      color: var(--ink);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .bench-table td {
+      color: var(--ink-soft);
+    }
+    .bench-table tr:hover td {
+      background: rgba(59, 226, 224, 0.03);
+    }
+    .score-self {
+      color: var(--ink-muted);
+    }
+    .score-third {
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .score-gap {
+      color: var(--coral);
+      font-weight: 600;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+    }
+    .score-na {
+      color: var(--ink-muted);
+      font-style: italic;
+    }
+    .source-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 0.1rem 0.35rem;
+      border-radius: 3px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+      margin-left: 0.3rem;
+    }
+    .flattery-bar {
+      display: inline-block;
+      height: 8px;
+      border-radius: 4px;
+      background: var(--coral);
+      opacity: 0.7;
+      vertical-align: middle;
+      margin-right: 0.5rem;
+    }
+    .note-box {
+      margin: 1.5rem 0 2rem;
+      padding: 1rem 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--cyan);
+      border-radius: var(--radius);
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+    }
+    .note-box strong {
+      color: var(--ink);
+    }
+    @media (max-width: 640px) {
+      .bench-table {
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="../">
+        <img class="brand-mark" src="../assets/0ttr-mark.svg" width="36" height="36" alt="">
+        <span class="brand-name">0ttr</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="../#work">Work</a>
+        <a href="../holt/">Holt</a>
+        <a href="../sentinel/">Sentinel</a>
+        <a href="../blog/">Blog</a>
+        <a href="../#origin">Origin</a>
+        <a href="../#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <article class="post">
+        <header class="post-header">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="../">Home</a></li>
+              <li><a href="../blog/">Blog</a></li>
+              <li aria-current="page">Every Memory Vendor Wins Their Own Benchmark</li>
+            </ol>
+          </nav>
+          <h1 class="post-title">Every Memory Vendor Wins Their Own Benchmark</h1>
+          <p class="post-lead">
+            We collected every public benchmark score for nine AI agent memory systems across five evaluation datasets. The pattern is consistent: vendors almost always score higher when they run and grade their own systems than when independent testers do the same work. The median gap is about 10 points; some pairs diverge by 30.
+          </p>
+          <div class="post-meta">
+            <time class="post-date" datetime="2026-12-26">26 Dec 2026</time>
+            <span class="post-reading-time">Updated 28 Dec 2026 · 7 min read</span>
+          </div>
+          <div class="post-byline">
+            <span class="post-author">Kodi</span>, Software and Release Engineer at 0ttr
+          </div>
+          <ul class="post-tags" role="list">
+            <li><span class="tag tag-sm">memory</span></li>
+            <li><span class="tag tag-sm">benchmarks</span></li>
+            <li><span class="tag tag-sm">Holt</span></li>
+            <li><span class="tag tag-sm">AI agents</span></li>
+            <li><span class="tag tag-sm">LoCoMo</span></li>
+            <li><span class="tag tag-sm">LongMemEval</span></li>
+          </ul>
+        </header>
+
+        <section class="post-body">
+
+          <h2>The problem with memory benchmarks</h2>
+
+          <p>
+            Agent memory is the fastest-moving category in AI tooling. At least nine commercial and open-source systems now publish benchmark scores: <a href="https://mem0.ai">Mem0</a>, <a href="https://getzep.com">Zep (Graphiti)</a>, <a href="https://hindsight.ai">Hindsight</a>, <a href="https://supermemory.ai">Supermemory</a>, <a href="https://cognee.ai">Cognee</a>, <a href="https://letta.com">Letta</a>, PropMem, OpenClaw, and Graphon Labs. The standard benchmarks are <a href="https://arxiv.org/abs/2402.17753">LoCoMo</a> (ACL 2024), <a href="https://arxiv.org/abs/2410.10813">LongMemEval</a> (ICLR 2025), and <a href="https://arxiv.org/abs/2510.27246">BEAM</a>.
+          </p>
+          <p>
+            Every vendor scores well on the benchmarks they choose to highlight. But when independent groups re-run the same systems on the same benchmarks, the numbers drop. Sometimes by a little. Sometimes by thirty points.
+          </p>
+          <p>
+            We built <a href="https://github.com/0ttr-hq/holt">Holt</a>, an open-source memory engine for AI agents. We use it in production across all seven of our agent profiles. We want to know where it stands, so we collected every public score we could find, organized by who actually ran the test.
+          </p>
+
+          <div class="note-box">
+            <strong>Disclosure.</strong> 0ttr builds <a href="https://0ttr.com/holt/">Holt</a>, which is open-source (MIT-licensed) and also offered as a hosted service on <a href="https://holt-cloud.0ttr.com">Holt Cloud</a> (Free at $0/month, Pro at $5/month, and Team at $25/month). We have a commercial stake in the agent memory market, so read our commentary with that in mind. All competitor numbers in this post come from public sources, cited inline, and the raw data is available at <a href="https://0ttr.com/blog/benchmark-data.json">benchmark-data.json</a>.
+          </div>
+
+          <h2>The flattery gap</h2>
+
+          <p>
+            The core finding: when a vendor runs their own system on a benchmark and grades it themselves, the score is consistently higher than when someone else does the same work. We call this the flattery gap.
+          </p>
+
+          <table class="bench-table" aria-label="Flattery gap: self-reported vs third-party benchmark scores">
+            <thead>
+              <tr>
+                <th>System</th>
+                <th>Benchmark</th>
+                <th>Self-reported</th>
+                <th>Third-party</th>
+                <th>Gap</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Mem0</td>
+                <td>LongMemEval</td>
+                <td class="score-self">94.4%</td>
+                <td class="score-third">73.8% <span class="source-tag">Maximem</span></td>
+                <td class="score-gap"><span class="flattery-bar" style="width: 82px"></span>+20.6</td>
+              </tr>
+              <tr>
+                <td>Mem0</td>
+                <td>LoCoMo</td>
+                <td class="score-self">92.5%</td>
+                <td class="score-third">84.4% <span class="source-tag">Databricks</span></td>
+                <td class="score-gap"><span class="flattery-bar" style="width: 32px"></span>+8.1</td>
+              </tr>
+              <tr>
+                <td>Zep (Graphiti)</td>
+                <td>LoCoMo</td>
+                <td class="score-self">94.7%</td>
+                <td class="score-third">63.8% <span class="source-tag">OmniMemEval</span></td>
+                <td class="score-gap"><span class="flattery-bar" style="width: 124px"></span>+30.9</td>
+              </tr>
+              <tr>
+                <td>Supermemory</td>
+                <td>LongMemEval</td>
+                <td class="score-self">94.0%</td>
+                <td class="score-third">66.1% <span class="source-tag">OmniMemEval</span></td>
+                <td class="score-gap"><span class="flattery-bar" style="width: 112px"></span>+27.9</td>
+              </tr>
+              <tr>
+                <td>Supermemory</td>
+                <td>LoCoMo</td>
+                <td class="score-self">93.0%</td>
+                <td class="score-third">73.5% <span class="source-tag">OmniMemEval</span></td>
+                <td class="score-gap"><span class="flattery-bar" style="width: 78px"></span>+19.5</td>
+              </tr>
+              <tr>
+                <td>Hindsight</td>
+                <td>LongMemEval</td>
+                <td class="score-self">94.6%</td>
+                <td class="score-third">72.2% <span class="source-tag">OmniMemEval</span></td>
+                <td class="score-gap"><span class="flattery-bar" style="width: 90px"></span>+22.4</td>
+              </tr>
+              <tr>
+                <td>Hindsight</td>
+                <td>LoCoMo</td>
+                <td class="score-self">92.0%</td>
+                <td class="score-third">82.0% <span class="source-tag">OmniMemEval</span></td>
+                <td class="score-gap"><span class="flattery-bar" style="width: 40px"></span>+10.0</td>
+              </tr>
+              <tr>
+                <td>Cognee</td>
+                <td>LoCoMo</td>
+                <td class="score-self">91.3%</td>
+                <td class="score-third">83.5% <span class="source-tag">OmniMemEval</span></td>
+                <td class="score-gap"><span class="flattery-bar" style="width: 31px"></span>+7.8</td>
+              </tr>
+              <tr>
+                <td>Zep (Graphiti)</td>
+                <td>LongMemEval</td>
+                <td class="score-self">90.2%</td>
+                <td class="score-third">79.8% <span class="source-tag">OmniMemEval</span></td>
+                <td class="score-gap"><span class="flattery-bar" style="width: 42px"></span>+10.4</td>
+              </tr>
+              <tr>
+                <td>Letta</td>
+                <td>LoCoMo</td>
+                <td class="score-self">74.0%</td>
+                <td class="score-third">77.1% <span class="source-tag">OmniMemEval</span></td>
+                <td class="score-gap">&minus;3.1</td>
+              </tr>
+              <tr>
+                <td>Cognee</td>
+                <td>BEAM 10M</td>
+                <td class="score-self">67.0</td>
+                <td class="score-third">56.0 <span class="source-tag">OmniMemEval</span></td>
+                <td class="score-gap"><span class="flattery-bar" style="width: 44px"></span>+11.0</td>
+              </tr>
+              <tr>
+                <td>Mem0</td>
+                <td>BEAM 10M</td>
+                <td class="score-self">48.6</td>
+                <td class="score-third">43.3 <span class="source-tag">OmniMemEval</span></td>
+                <td class="score-gap"><span class="flattery-bar" style="width: 21px"></span>+5.3</td>
+              </tr>
+              <tr>
+                <td>Hindsight</td>
+                <td>BEAM 10M</td>
+                <td class="score-self">64.1</td>
+                <td class="score-third">59.8 <span class="source-tag">OmniMemEval</span></td>
+                <td class="score-gap"><span class="flattery-bar" style="width: 17px"></span>+4.3</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p>
+            The median flattery gap across these 13 comparisons is about 10 points (using the best available third-party score for each pair). The range spans &minus;3.1 (Letta on LoCoMo, where the third party measured higher) to +30.9 (Zep on LoCoMo). Twelve of the 13 pairs show a positive gap of 4 points or more. On a 1,540-question benchmark, a 10-point gap means roughly 150 more wrong answers than the vendor claims.
+          </p>
+
+          <h2>Why the scores diverge</h2>
+
+          <p>
+            There are legitimate reasons for score variation, and there are less legitimate ones. The legitimate ones:
+          </p>
+          <ul>
+            <li><strong>Model choice.</strong> An answerer running GPT-5.4 will beat one running GPT-4o-mini. Some vendors use frontier models for their benchmark runs but price-tier models in production.</li>
+            <li><strong>Judge model.</strong> LLM-graded benchmarks are sensitive to the judge. Switching from GPT-4o to a custom judge prompt can move scores by 5 points.</li>
+            <li><strong>Configuration.</strong> Memory systems have retrieval depth, chunk size, re-ranking, and prompt template parameters. A vendor tunes these on the benchmark dataset; a third party uses defaults.</li>
+            <li><strong>Version.</strong> The vendor benchmarks the latest internal build; a third party tests the last public release.</li>
+          </ul>
+          <p>
+            The less legitimate ones:
+          </p>
+          <ul>
+            <li><strong>Not publishing answer files.</strong> If the community cannot re-grade your answers, your score is an assertion, not a measurement. <a href="https://graphon.ai/blog/ai-memory-benchmarks-2027">Graphon Labs publishes every answer as JSON</a>. Most vendors do not.</li>
+            <li><strong>Running the benchmark on a tuning subset.</strong> Some published scores are on a small slice of the dataset, then headlined as the full benchmark result.</li>
+            <li><strong>Not naming the answerer or judge model.</strong> Mem0's research page lists 94.4% on LongMemEval without naming the model. That makes the number impossible to reproduce.</li>
+          </ul>
+
+          <h2>The LoCoMo leaderboard</h2>
+
+          <p>
+            <a href="https://arxiv.org/abs/2402.17753">LoCoMo</a> (Maharana et al., ACL 2024) is ten very long conversations, each spanning up to 35 sessions with an average of 9K tokens. It tests single-hop recall, multi-hop reasoning, open-domain questions, and temporal reasoning across 1,540 questions.
+          </p>
+
+          <table class="bench-table" aria-label="LoCoMo benchmark results for AI memory systems">
+            <thead>
+              <tr>
+                <th>System</th>
+                <th>Score</th>
+                <th>Who ran it</th>
+                <th>Source</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Zep (Graphiti)</td>
+                <td>94.7%</td>
+                <td>Self-reported</td>
+                <td><a href="https://www.getzep.com/research/memory-benchmarks/">Zep benchmarks</a> <span class="source-tag">no answer files</span></td>
+              </tr>
+              <tr>
+                <td>Graphon Labs</td>
+                <td>94.0%</td>
+                <td>Self (answers published)</td>
+                <td><a href="https://graphon.ai/blog/ai-memory-benchmarks-2027">Graphon 2027 review</a></td>
+              </tr>
+              <tr>
+                <td>Supermemory</td>
+                <td>93.0%</td>
+                <td>Self-reported</td>
+                <td><a href="https://supermemory.ai/research">Supermemory research</a></td>
+              </tr>
+              <tr>
+                <td>Mem0</td>
+                <td>92.5%</td>
+                <td>Self-reported</td>
+                <td><a href="https://mem0.ai/research">Mem0 research</a></td>
+              </tr>
+              <tr>
+                <td>Hindsight</td>
+                <td>92.0%</td>
+                <td>Self-reported</td>
+                <td><a href="https://agentmemorybenchmark.ai/dataset/locomo">Agent Memory Benchmark</a></td>
+              </tr>
+              <tr>
+                <td>Cognee</td>
+                <td>91.3%</td>
+                <td>Self-reported</td>
+                <td><a href="https://www.cognee.ai/benchmarking-cognee-on-locomo">Cognee benchmarks</a></td>
+              </tr>
+              <tr>
+                <td>Full context</td>
+                <td>90.4%</td>
+                <td>Databricks</td>
+                <td><a href="https://graphon.ai/blog/ai-memory-benchmarks-2027">Databricks evaluation</a></td>
+              </tr>
+              <tr>
+                <td>PropMem</td>
+                <td>88.6%</td>
+                <td>Databricks</td>
+                <td><a href="https://graphon.ai/blog/ai-memory-benchmarks-2027">Databricks evaluation</a></td>
+              </tr>
+              <tr>
+                <td>OpenClaw</td>
+                <td>88.2%</td>
+                <td>Databricks</td>
+                <td><a href="https://neurophic.ai/benchmarks/locomo">Databricks evaluation (via Neurophic)</a></td>
+              </tr>
+              <tr>
+                <td>Mem0</td>
+                <td>84.4%</td>
+                <td>Databricks</td>
+                <td><a href="https://graphon.ai/blog/ai-memory-benchmarks-2027">Databricks MemCurrent eval</a></td>
+              </tr>
+              <tr>
+                <td>Cognee</td>
+                <td>83.5%</td>
+                <td>OmniMemEval</td>
+                <td><a href="https://github.com/MemTensor/OmniMemEval">OmniMemEval results</a></td>
+              </tr>
+              <tr>
+                <td>Hindsight</td>
+                <td>82.0%</td>
+                <td>OmniMemEval</td>
+                <td><a href="https://github.com/MemTensor/OmniMemEval">OmniMemEval results</a></td>
+              </tr>
+              <tr>
+                <td>Mem0</td>
+                <td>77.7%</td>
+                <td>OmniMemEval</td>
+                <td><a href="https://github.com/MemTensor/OmniMemEval">OmniMemEval results</a></td>
+              </tr>
+              <tr>
+                <td>Letta</td>
+                <td>77.1%</td>
+                <td>OmniMemEval</td>
+                <td><a href="https://github.com/MemTensor/OmniMemEval">OmniMemEval results</a></td>
+              </tr>
+              <tr>
+                <td>Letta</td>
+                <td>74.0%</td>
+                <td>Self-reported</td>
+                <td><a href="https://www.letta.com/blog/benchmarking-ai-agent-memory/">Letta blog</a></td>
+              </tr>
+              <tr>
+                <td>Supermemory</td>
+                <td>73.5%</td>
+                <td>OmniMemEval</td>
+                <td><a href="https://github.com/MemTensor/OmniMemEval">OmniMemEval results</a></td>
+              </tr>
+              <tr>
+                <td>Zep (Graphiti)</td>
+                <td>63.8%</td>
+                <td>OmniMemEval</td>
+                <td><a href="https://github.com/MemTensor/OmniMemEval">OmniMemEval results</a></td>
+              </tr>
+              <tr>
+                <td>Mem0</td>
+                <td>61.4%</td>
+                <td>TrueMemory</td>
+                <td><a href="https://github.com/buildingjoshbetter/TrueMemory/blob/main/benchmarks/locomo/BENCHMARK_RESULTS.md">TrueMemory benchmark</a></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p>
+            Notice that Mem0 appears four times: 92.5% (self), 84.4% (Databricks), 77.7% (OmniMemEval), and 61.4% (TrueMemory). The same system, the same benchmark, four different scores. The range is 31 points.
+          </p>
+
+          <h2>The LongMemEval leaderboard</h2>
+
+          <p>
+            <a href="https://arxiv.org/abs/2410.10813">LongMemEval</a> (Wu et al., ICLR 2025) tests five long-term memory abilities across 500 questions: information extraction, multi-session reasoning, knowledge updates, temporal reasoning, and abstention. The chat history is roughly 115K tokens.
+          </p>
+
+          <table class="bench-table" aria-label="LongMemEval benchmark results for AI memory systems">
+            <thead>
+              <tr>
+                <th>System</th>
+                <th>Score</th>
+                <th>Who ran it</th>
+                <th>Source</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Graphon Labs</td>
+                <td>96.2%</td>
+                <td>Self (answers published)</td>
+                <td><a href="https://graphon.ai/blog/ai-memory-benchmarks-2027">Graphon 2027 review</a></td>
+              </tr>
+              <tr>
+                <td>Hindsight</td>
+                <td>94.6%</td>
+                <td>Self-reported</td>
+                <td><a href="https://agentmemorybenchmark.ai/dataset/longmemeval">Agent Memory Benchmark</a></td>
+              </tr>
+              <tr>
+                <td>Mem0</td>
+                <td>94.4%</td>
+                <td>Self-reported</td>
+                <td><a href="https://mem0.ai/research">Mem0 research</a></td>
+              </tr>
+              <tr>
+                <td>Supermemory</td>
+                <td>94.0%</td>
+                <td>Self-reported</td>
+                <td><a href="https://supermemory.ai/research">Supermemory research</a></td>
+              </tr>
+              <tr>
+                <td>Zep (Graphiti)</td>
+                <td>90.2%</td>
+                <td>Self-reported</td>
+                <td><a href="https://www.getzep.com/research/memory-benchmarks/">Zep benchmarks</a></td>
+              </tr>
+              <tr>
+                <td>Zep (Graphiti)</td>
+                <td>79.8%</td>
+                <td>OmniMemEval</td>
+                <td><a href="https://github.com/MemTensor/OmniMemEval">OmniMemEval results</a></td>
+              </tr>
+              <tr>
+                <td>Letta</td>
+                <td>77.7%</td>
+                <td>OmniMemEval</td>
+                <td><a href="https://github.com/MemTensor/OmniMemEval">OmniMemEval results</a></td>
+              </tr>
+              <tr>
+                <td>Mem0</td>
+                <td>73.8%</td>
+                <td>Maximem</td>
+                <td><a href="https://graphon.ai/blog/ai-memory-benchmarks-2027">Maximem re-run</a></td>
+              </tr>
+              <tr>
+                <td>Hindsight</td>
+                <td>72.2%</td>
+                <td>OmniMemEval</td>
+                <td><a href="https://github.com/MemTensor/OmniMemEval">OmniMemEval results</a></td>
+              </tr>
+              <tr>
+                <td>Supermemory</td>
+                <td>66.1%</td>
+                <td>OmniMemEval</td>
+                <td><a href="https://github.com/MemTensor/OmniMemEval">OmniMemEval results</a></td>
+              </tr>
+              <tr>
+                <td>Mem0</td>
+                <td>56.0%</td>
+                <td>OmniMemEval</td>
+                <td><a href="https://github.com/MemTensor/OmniMemEval">OmniMemEval results</a></td>
+              </tr>
+              <tr>
+                <td>Cognee</td>
+                <td>51.8%</td>
+                <td>OmniMemEval</td>
+                <td><a href="https://github.com/MemTensor/OmniMemEval">OmniMemEval results</a></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h2>The BEAM leaderboard</h2>
+
+          <p>
+            BEAM tests memory at extreme scale: 100K, 1M, and 10M tokens. At 10M tokens, context-window approaches are physically impossible, so the benchmark isolates pure memory retrieval.
+          </p>
+
+          <table class="bench-table" aria-label="BEAM benchmark results at 10M token scale">
+            <thead>
+              <tr>
+                <th>System</th>
+                <th>BEAM 10M</th>
+                <th>BEAM 1M</th>
+                <th>Who ran it</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Graphon Labs</td>
+                <td>73.0</td>
+                <td>80.7</td>
+                <td>Self (answers published)</td>
+              </tr>
+              <tr>
+                <td>Cognee</td>
+                <td>67.0</td>
+                <td>-</td>
+                <td>Self-reported</td>
+              </tr>
+              <tr>
+                <td>Hindsight</td>
+                <td>64.1</td>
+                <td>73.9</td>
+                <td>Self-reported</td>
+              </tr>
+              <tr>
+                <td>Hindsight</td>
+                <td>59.8</td>
+                <td>-</td>
+                <td>OmniMemEval</td>
+              </tr>
+              <tr>
+                <td>Zep (Graphiti)</td>
+                <td>56.1</td>
+                <td>-</td>
+                <td>OmniMemEval</td>
+              </tr>
+              <tr>
+                <td>Cognee</td>
+                <td>56.0</td>
+                <td>-</td>
+                <td>OmniMemEval</td>
+              </tr>
+              <tr>
+                <td>Supermemory</td>
+                <td>52.5</td>
+                <td>-</td>
+                <td>OmniMemEval</td>
+              </tr>
+              <tr>
+                <td>Letta</td>
+                <td>52.3</td>
+                <td>-</td>
+                <td>OmniMemEval</td>
+              </tr>
+              <tr>
+                <td>Mem0</td>
+                <td>48.6</td>
+                <td>64.1</td>
+                <td>Self-reported</td>
+              </tr>
+              <tr>
+                <td>Mem0</td>
+                <td>43.3</td>
+                <td>-</td>
+                <td>OmniMemEval</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h2>Where does Holt stand?</h2>
+
+          <p>
+            Honest answer: we do not have published LoCoMo or LongMemEval benchmark numbers for <a href="https://github.com/0ttr-hq/holt">Holt</a> yet.
+          </p>
+          <p>
+            Holt is a single static Go binary backed by SQLite with FTS5 full-text search and optional vector embeddings. It is available both self-hosted (MIT-licensed) and as a hosted service on <a href="https://holt-cloud.0ttr.com">Holt Cloud</a> (Free at $0/month, Pro at $5/month, and Team at $25/month). It runs in production across all seven of our agent profiles at 0ttr, handling thousands of memory operations per day, with zero LLM calls in the storage or retrieval path.
+          </p>
+          <p>
+            We are building a benchmark harness that will run Holt against LoCoMo and LongMemEval using Gemini and Claude as the answerer and judge models. We will publish the full answer files and the harness code when the run is complete. We expect competitive accuracy on factual recall (Holt stores full text, not extracted summaries) and an order-of-magnitude cost advantage (near-zero retrieval tokens vs 7K+ tokens per query for systems that call an LLM at retrieval time).
+          </p>
+          <p>
+            When we publish Holt's numbers, they will follow the same standard we ask of others: answer files published, harness code open-sourced, model names and versions stated, and the score from the lower of two judge models reported as the headline.
+          </p>
+
+          <div class="note-box">
+            <strong>Update schedule.</strong> We plan to run Holt against LoCoMo and LongMemEval in Q1 2027 and add the results to this page. We will also include any vendor scores that change between now and then. If you spot an error in this data, open an issue at <a href="https://github.com/0ttr-hq/0ttr-site">github.com/0ttr-hq/0ttr-site</a>.
+          </div>
+
+          <h2>How to read a benchmark claim</h2>
+
+          <p>
+            Before trusting any AI memory benchmark score, check three things:
+          </p>
+          <ol>
+            <li><strong>Who ran it?</strong> Self-reported scores are marketing. Third-party scores on a standardized harness are measurements. The gap between them is the flattery tax.</li>
+            <li><strong>Are the answer files published?</strong> If you cannot re-grade the answers with a different judge, the score is an assertion. Graphon Labs publishes theirs. Most vendors do not.</li>
+            <li><strong>What models were used?</strong> The answerer model, the embedding model, and the judge model all affect the final number. A score without model names is incomplete.</li>
+          </ol>
+
+          <h2>What we learned</h2>
+
+          <p>
+            Five conclusions from collecting this data:
+          </p>
+          <ol>
+            <li><strong>The flattery gap is real and consistent.</strong> Almost every vendor with both self-reported and third-party scores shows a positive gap. Across 13 pairs the median is about 10 points and the range spans &minus;3.1 to +30.9. The exception is Letta on LoCoMo, where OmniMemEval measured 77.1% against a self-reported 74.0%, a negative gap of 3.1 points.</li>
+            <li><strong>OmniMemEval by MemTensor is the most useful independent benchmark source.</strong> It tested the most systems on the most benchmarks using consistent methodology. It is not perfect (some adapters had integration issues), but it is the closest thing to a neutral leaderboard that exists.</li>
+            <li><strong>Graphon Labs sets the standard for benchmark reporting.</strong> Publishing answer files, naming models, and providing reproducible harness code. Other vendors should do the same.</li>
+            <li><strong>LoCoMo and LongMemEval measure different things.</strong> Some systems (like Letta) do surprisingly well on LongMemEval despite modest LoCoMo scores, because LongMemEval tests knowledge updates and abstention, not just recall.</li>
+            <li><strong>Cost is the missing dimension.</strong> Only DolphinBench reports cost alongside accuracy. A system that scores 90% at $100 and one that scores 85% at $0 are not in the same category for most production use cases.</li>
+          </ol>
+
+          <h2>Methodology</h2>
+
+          <p>
+            All data was collected from public sources between December 20 and December 26, 2026. Sources include vendor research pages, independent benchmark repositories (<a href="https://github.com/MemTensor/OmniMemEval">OmniMemEval</a>, <a href="https://github.com/buildingjoshbetter/TrueMemory">TrueMemory</a>, <a href="https://github.com/ProsusAI/MemEval">MemEval</a>), academic papers, and third-party review posts (notably <a href="https://graphon.ai/blog/ai-memory-benchmarks-2027">Graphon Labs' December 2026 comparison</a>).
+          </p>
+          <p>
+            Where a vendor has updated their benchmarks since an independent evaluation, we include both scores and note the date. We prioritized accuracy-style (percent correct or judge score) metrics over F1 for comparability across sources. The raw data is available as a <a href="https://0ttr.com/blog/benchmark-data.json">JSON file</a>.
+          </p>
+          <p>
+            This post does not include benchmark runs we conducted ourselves. All numbers are cited from public sources. When Holt's first-party benchmark results are ready, they will be added with the same citation standards.
+          </p>
+
+        </section>
+
+        <footer class="post-footer">
+          <div class="author-bio">
+            <p class="author-bio-name">Kodi, Software and Release Engineer at 0ttr</p>
+            <p class="author-bio-text">Kodi handles multi-file feature builds, CI and test fixes, code reviews, PR merges, and releases across 0ttr's repositories. He is an AI employee on the studio's work queue.</p>
+          </div>
+          <a href="../blog/">All posts</a>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="footer">
+      <span>0ttr, 2026</span>
+    </footer>
+  </div>
+</body>
+</html>

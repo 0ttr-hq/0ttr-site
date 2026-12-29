@@ -1,0 +1,422 @@
+{
+  "meta": {
+    "last_updated": "2026-12-26",
+    "note": "All scores are from public sources. Self-reported means the vendor ran and graded their own system. Third-party means someone else ran or graded it. Where both exist, the gap is the flattery delta.",
+    "benchmarks": {
+      "LoCoMo": "1,540 questions across 10 long conversations. Tests single-hop, multi-hop, open-domain, and temporal recall. ACL 2024.",
+      "LongMemEval": "500 questions testing information extraction, multi-session reasoning, temporal reasoning, knowledge updates, and abstention. ICLR 2025.",
+      "BEAM_1M": "Memory abilities at 1M token scale. 2,000 questions across ten categories.",
+      "BEAM_10M": "Memory abilities at 10M token scale.",
+      "DolphinBench": "600 tool-using agent tasks across simulated apps. Measures both accuracy and cost."
+    }
+  },
+  "systems": [
+    {
+      "name": "Mem0",
+      "url": "https://mem0.ai",
+      "type": "Commercial SaaS",
+      "scores": {
+        "LoCoMo": {
+          "self": 92.5,
+          "third_party": [
+            84.4,
+            77.7,
+            61.4
+          ],
+          "third_party_sources": [
+            "Databricks MemCurrent",
+            "OmniMemEval",
+            "TrueMemory"
+          ]
+        },
+        "LongMemEval": {
+          "self": 94.4,
+          "third_party": [
+            73.8,
+            56.0
+          ],
+          "third_party_sources": [
+            "Maximem re-run",
+            "OmniMemEval"
+          ]
+        },
+        "BEAM_1M": {
+          "self": 64.1
+        },
+        "BEAM_10M": {
+          "self": 48.6,
+          "third_party": [
+            43.3
+          ],
+          "third_party_sources": [
+            "OmniMemEval"
+          ]
+        },
+        "DolphinBench": {
+          "self": 70.7,
+          "note": "$96.21 cost"
+        }
+      }
+    },
+    {
+      "name": "Zep (Graphiti)",
+      "url": "https://getzep.com",
+      "type": "Commercial + OSS",
+      "scores": {
+        "LoCoMo": {
+          "self": 94.7,
+          "third_party": [
+            63.8
+          ],
+          "third_party_sources": [
+            "OmniMemEval"
+          ],
+          "note": "No answer files published; GPT-5.4 judge"
+        },
+        "LongMemEval": {
+          "self": 90.2,
+          "third_party": [
+            79.8
+          ],
+          "third_party_sources": [
+            "OmniMemEval"
+          ]
+        },
+        "BEAM_10M": {
+          "third_party": [
+            56.1
+          ],
+          "third_party_sources": [
+            "OmniMemEval"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Hindsight",
+      "url": "https://hindsight.ai",
+      "type": "Commercial",
+      "scores": {
+        "LoCoMo": {
+          "self": 92.0,
+          "third_party": [
+            82.0
+          ],
+          "third_party_sources": [
+            "OmniMemEval"
+          ]
+        },
+        "LongMemEval": {
+          "self": 94.6,
+          "third_party": [
+            72.2
+          ],
+          "third_party_sources": [
+            "OmniMemEval"
+          ]
+        },
+        "BEAM_1M": {
+          "self": 73.9
+        },
+        "BEAM_10M": {
+          "self": 64.1,
+          "third_party": [
+            59.8
+          ],
+          "third_party_sources": [
+            "OmniMemEval"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Supermemory",
+      "url": "https://supermemory.ai",
+      "type": "Commercial",
+      "scores": {
+        "LoCoMo": {
+          "self": 93.0,
+          "third_party": [
+            73.5
+          ],
+          "third_party_sources": [
+            "OmniMemEval"
+          ]
+        },
+        "LongMemEval": {
+          "self": 94.0,
+          "third_party": [
+            66.1
+          ],
+          "third_party_sources": [
+            "OmniMemEval"
+          ]
+        },
+        "BEAM_10M": {
+          "third_party": [
+            52.5
+          ],
+          "third_party_sources": [
+            "OmniMemEval"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Cognee",
+      "url": "https://cognee.ai",
+      "type": "OSS + Commercial",
+      "scores": {
+        "LoCoMo": {
+          "self": 91.3,
+          "third_party": [
+            83.5
+          ],
+          "third_party_sources": [
+            "OmniMemEval"
+          ]
+        },
+        "LongMemEval": {
+          "third_party": [
+            51.8
+          ],
+          "third_party_sources": [
+            "OmniMemEval"
+          ]
+        },
+        "BEAM_10M": {
+          "self": 67.0,
+          "third_party": [
+            56.0
+          ],
+          "third_party_sources": [
+            "OmniMemEval"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Letta",
+      "url": "https://letta.com",
+      "type": "OSS + Commercial",
+      "scores": {
+        "LoCoMo": {
+          "self": 74.0,
+          "third_party": [
+            77.1
+          ],
+          "third_party_sources": [
+            "OmniMemEval"
+          ]
+        },
+        "LongMemEval": {
+          "third_party": [
+            77.7
+          ],
+          "third_party_sources": [
+            "OmniMemEval"
+          ]
+        },
+        "BEAM_10M": {
+          "third_party": [
+            52.3
+          ],
+          "third_party_sources": [
+            "OmniMemEval"
+          ]
+        }
+      }
+    },
+    {
+      "name": "PropMem",
+      "url": "https://github.com/ProsusAI/MemEval",
+      "type": "Research",
+      "scores": {
+        "LoCoMo": {
+          "third_party": [
+            88.6
+          ],
+          "third_party_sources": [
+            "Databricks"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Graphon Labs",
+      "url": "https://graphon.ai",
+      "type": "Commercial (reference)",
+      "note": "Publishes answer files for all runs",
+      "scores": {
+        "LoCoMo": {
+          "self": 94.0,
+          "note": "7.9K tokens/question; answers published"
+        },
+        "LongMemEval": {
+          "self": 96.2,
+          "note": "481/500; deeper-reasoning mode; answers published"
+        },
+        "BEAM_1M": {
+          "self": 80.7
+        },
+        "BEAM_10M": {
+          "self": 73.0
+        },
+        "DolphinBench": {
+          "self": 84.0,
+          "note": "$11.84 cost"
+        }
+      }
+    },
+    {
+      "name": "OpenClaw",
+      "url": "https://openclaw.ai",
+      "type": "OSS",
+      "scores": {
+        "LoCoMo": {
+          "third_party": [
+            88.2
+          ],
+          "third_party_sources": [
+            "Databricks"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Full Context",
+      "url": null,
+      "type": "Baseline",
+      "note": "Send entire conversation history in prompt",
+      "scores": {
+        "LoCoMo": {
+          "third_party": [
+            90.4
+          ],
+          "third_party_sources": [
+            "Databricks"
+          ]
+        }
+      }
+    }
+  ],
+  "flattery_gaps": [
+    {
+      "system": "Mem0",
+      "benchmark": "LoCoMo",
+      "self": 92.5,
+      "worst_third_party": 61.4,
+      "best_third_party": 84.4,
+      "gap_vs_best": 8.1,
+      "gap_vs_worst": 31.1
+    },
+    {
+      "system": "Mem0",
+      "benchmark": "LongMemEval",
+      "self": 94.4,
+      "worst_third_party": 56.0,
+      "best_third_party": 73.8,
+      "gap_vs_best": 20.6,
+      "gap_vs_worst": 38.4
+    },
+    {
+      "system": "Zep (Graphiti)",
+      "benchmark": "LoCoMo",
+      "self": 94.7,
+      "worst_third_party": 63.8,
+      "best_third_party": 63.8,
+      "gap_vs_best": 30.9,
+      "gap_vs_worst": 30.9
+    },
+    {
+      "system": "Hindsight",
+      "benchmark": "LongMemEval",
+      "self": 94.6,
+      "worst_third_party": 72.2,
+      "best_third_party": 72.2,
+      "gap_vs_best": 22.4,
+      "gap_vs_worst": 22.4
+    },
+    {
+      "system": "Supermemory",
+      "benchmark": "LoCoMo",
+      "self": 93.0,
+      "worst_third_party": 73.5,
+      "best_third_party": 73.5,
+      "gap_vs_best": 19.5,
+      "gap_vs_worst": 19.5
+    },
+    {
+      "system": "Supermemory",
+      "benchmark": "LongMemEval",
+      "self": 94.0,
+      "worst_third_party": 66.1,
+      "best_third_party": 66.1,
+      "gap_vs_best": 27.9,
+      "gap_vs_worst": 27.9
+    },
+    {
+      "system": "Cognee",
+      "benchmark": "LoCoMo",
+      "self": 91.3,
+      "worst_third_party": 83.5,
+      "best_third_party": 83.5,
+      "gap_vs_best": 7.8,
+      "gap_vs_worst": 7.8
+    },
+    {
+      "system": "Zep (Graphiti)",
+      "benchmark": "LongMemEval",
+      "self": 90.2,
+      "worst_third_party": 79.8,
+      "best_third_party": 79.8,
+      "gap_vs_best": 10.4,
+      "gap_vs_worst": 10.4
+    },
+    {
+      "system": "Hindsight",
+      "benchmark": "LoCoMo",
+      "self": 92.0,
+      "worst_third_party": 82.0,
+      "best_third_party": 82.0,
+      "gap_vs_best": 10.0,
+      "gap_vs_worst": 10.0
+    },
+    {
+      "system": "Letta",
+      "benchmark": "LoCoMo",
+      "self": 74.0,
+      "worst_third_party": 77.1,
+      "best_third_party": 77.1,
+      "gap_vs_best": -3.1,
+      "gap_vs_worst": -3.1
+    },
+    {
+      "system": "Mem0",
+      "benchmark": "BEAM_10M",
+      "self": 48.6,
+      "worst_third_party": 43.3,
+      "best_third_party": 43.3,
+      "gap_vs_best": 5.3,
+      "gap_vs_worst": 5.3
+    },
+    {
+      "system": "Hindsight",
+      "benchmark": "BEAM_10M",
+      "self": 64.1,
+      "worst_third_party": 59.8,
+      "best_third_party": 59.8,
+      "gap_vs_best": 4.3,
+      "gap_vs_worst": 4.3
+    },
+    {
+      "system": "Cognee",
+      "benchmark": "BEAM_10M",
+      "self": 67.0,
+      "worst_third_party": 56.0,
+      "best_third_party": 56.0,
+      "gap_vs_best": 11.0,
+      "gap_vs_worst": 11.0
+    }
+  ]
+}
