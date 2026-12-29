@@ -1,0 +1,177 @@
+/* Sentinel product landing page styles, extending styles.css */
+
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 1.2rem;
+  border-radius: 10px;
+  font-size: 0.94rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid var(--border-strong);
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+.btn-primary {
+  background: var(--cyan-soft);
+  border-color: rgba(59, 226, 224, 0.45);
+  color: var(--cyan);
+}
+
+.btn-primary:hover {
+  background: rgba(59, 226, 224, 0.2);
+  border-color: var(--cyan);
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.btn-secondary:hover {
+  border-color: var(--coral);
+  color: var(--coral);
+}
+
+.setup-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: step;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+}
+
+.setup-steps li {
+  counter-increment: step;
+  display: flex;
+  align-items: baseline;
+  gap: 0.85rem;
+  padding: 1rem 1.2rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 0.96rem;
+  color: var(--ink-soft);
+}
+
+.setup-steps li::before {
+  content: "0" counter(step);
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--cyan);
+}
+
+.inline-code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  padding: 0.12rem 0.38rem;
+  border-radius: 6px;
+  background: rgba(238, 242, 247, 0.07);
+  color: var(--ink);
+}
+
+.pricing-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.price-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.price-card-featured {
+  border-color: rgba(59, 226, 224, 0.35);
+}
+
+.price-figure {
+  margin: 0.5rem 0 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 1.45rem;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.price-sub {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.price-card > p {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--ink-soft);
+}
+
+.price-list {
+  list-style: none;
+  margin: 0.95rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+.price-list li::before {
+  content: "+ ";
+  font-family: var(--font-mono);
+  color: var(--cyan);
+}
+
+.price-cta {
+  margin-top: auto;
+  padding-top: 1.25rem;
+}
+
+.price-cta .btn {
+  width: 100%;
+}
+
+.upgrade-note {
+  margin: 1.25rem 0 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+.upgrade-note a {
+  color: var(--ink);
+}
+
+.upgrade-note a:hover {
+  color: var(--cyan);
+}
+
+@media (min-width: 720px) {
+  .pricing-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
