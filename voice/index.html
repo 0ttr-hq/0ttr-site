@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>0ttrVoice: Local Apple Silicon hotkey dictation for macOS | 0ttr</title>
+  <meta name="description" content="0ttrVoice is a native SwiftUI macOS menu-bar dictation app for Apple Silicon. Hold Right Option to transcribe locally with zero cloud audio uploads and one-time ownership.">
+  <meta name="theme-color" content="#090b0f">
+  <link rel="canonical" href="https://0ttr.com/voice/">
+  <link rel="alternate" hreflang="en" href="https://0ttr.com/voice/">
+  <link rel="alternate" hreflang="x-default" href="https://0ttr.com/voice/">
+  <link rel="icon" href="../assets/favicon-32x32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="0ttr">
+  <meta property="og:url" content="https://0ttr.com/voice/">
+  <meta property="og:title" content="0ttrVoice: Local Apple Silicon hotkey dictation for macOS | 0ttr">
+  <meta property="og:description" content="Native SwiftUI macOS menu-bar dictation for Apple Silicon. Hold Right Option to transcribe locally with zero cloud audio uploads and one-time ownership.">
+  <meta property="og:image" content="https://0ttr.com/assets/og-voice.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="0ttrVoice local Apple Silicon hotkey dictation for macOS by 0ttr">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="0ttrVoice: Local Apple Silicon hotkey dictation for macOS | 0ttr">
+  <meta name="twitter:description" content="Native SwiftUI macOS menu-bar dictation for Apple Silicon. Hold Right Option to transcribe locally with zero cloud audio uploads and one-time ownership.">
+  <meta name="twitter:image" content="https://0ttr.com/assets/og-voice.jpg">
+  <meta name="twitter:image:alt" content="0ttrVoice local Apple Silicon hotkey dictation for macOS by 0ttr">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="voice.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://0ttr.com/voice/#software",
+        "name": "0ttrVoice",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "macOS 14+ (Apple Silicon)",
+        "inLanguage": "en",
+        "url": "https://0ttr.com/voice/",
+        "image": "https://0ttr.com/assets/og-voice.jpg",
+        "description": "Native SwiftUI macOS menu-bar hotkey dictation app for Apple Silicon with local on-device transcription, zero cloud audio uploads, and one-time ownership.",
+        "author": {
+          "@type": "Organization",
+          "@id": "https://0ttr.com/#organization",
+          "name": "0ttr",
+          "url": "https://0ttr.com"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://0ttr.com/" },
+          { "@type": "ListItem", "position": 2, "name": "0ttrVoice", "item": "https://0ttr.com/voice/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="../">
+        <img class="brand-mark" src="../assets/0ttr-mark.svg" width="36" height="36" alt="">
+        <span class="brand-name">0ttr</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="../#work">Work</a>
+        <a href="../holt/">Holt</a>
+        <a href="../sentinel/">Sentinel</a>
+        <a href="./" aria-current="page">0ttrVoice</a>
+        <a href="../blog/">Blog</a>
+        <a href="../#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="voice-title">
+        <p class="eyebrow">0ttrVoice for macOS</p>
+        <h1 id="voice-title">Local Apple Silicon hotkey dictation for macOS.</h1>
+        <p class="lead">
+          0ttrVoice is a native SwiftUI menu-bar utility for Apple Silicon Macs. Hold Right Option in any editor, terminal, or email window to capture speech, transcribe locally on your Mac, and paste clean text at your active cursor with zero cloud audio uploads.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#waitlist">Join release waitlist</a>
+          <a class="btn btn-secondary" href="#demo">Watch 20-second demo</a>
+        </div>
+        <dl class="spec-strip" aria-label="Key product facts">
+          <div class="spec-item">
+            <dt>Platform</dt>
+            <dd>macOS 14+ on Apple Silicon</dd>
+          </div>
+          <div class="spec-item">
+            <dt>Privacy</dt>
+            <dd>Zero cloud audio uploads, no account</dd>
+          </div>
+          <div class="spec-item">
+            <dt>Ownership</dt>
+            <dd>One-time license, zero subscription</dd>
+          </div>
+        </dl>
+      </section>
+
+      <hr class="ripple" aria-hidden="true">
+
+      <section class="section" id="demo" aria-labelledby="demo-heading">
+        <h2 id="demo-heading">20-Second Workflow Demo</h2>
+        <figure class="demo-frame">
+          <video
+            id="voice-demo-video"
+            class="demo-video"
+            autoplay
+            loop
+            muted
+            playsinline
+            preload="metadata"
+            poster="0ttrvoice-demo-poster.jpg"
+            width="1280"
+            height="720"
+            aria-label="Silent 20-second walkthrough showing Right Option hold-to-dictate, local on-device transcription, clipboard-preserving cursor paste, raw dictation mode, and the SwiftUI menu-bar status popover."
+          >
+            <source src="0ttrvoice-demo.mp4" type="video/mp4">
+            Your browser does not support embedded MP4 video.
+          </video>
+          <figcaption class="demo-bar">
+            <p>Silent 20-second loop: hold <code class="inline-code">Right Option</code>, transcribe locally, and paste at your active cursor.</p>
+            <button type="button" id="demo-toggle-btn" class="btn btn-secondary btn-compact" aria-pressed="false">Pause demo</button>
+          </figcaption>
+        </figure>
+      </section>
+
+      <hr class="ripple" aria-hidden="true">
+
+      <section class="section" id="features" aria-labelledby="features-heading">
+        <h2 id="features-heading">Why 0ttrVoice</h2>
+        <ul class="work-grid">
+          <li class="card">
+            <div class="card-head">
+              <h3>Hold-to-dictate global hotkey</h3>
+              <span class="tag tag-cyan">Workflow</span>
+            </div>
+            <p>Hold <code class="inline-code">Right Option</code> in any focused Mac app to record 16 kHz mono audio, then release to paste at your cursor. Your previous clipboard contents are saved and restored automatically. Hold <code class="inline-code">Shift + Right Option</code> for raw transcription bypass.</p>
+          </li>
+          <li class="card">
+            <div class="card-head">
+              <h3>Zero cloud audio uploads</h3>
+              <span class="tag tag-cyan">Privacy</span>
+            </div>
+            <p>Microphone capture through <code class="inline-code">AVAudioEngine</code> and speech-to-text inference stay on your Mac. 0ttrVoice sends zero audio bytes to external servers, requires zero account sign-in, and collects zero usage telemetry.</p>
+          </li>
+          <li class="card">
+            <div class="card-head">
+              <h3>Native SwiftUI footprint</h3>
+              <span class="tag tag-cyan">macOS</span>
+            </div>
+            <p>Built in Swift and SwiftUI as a menu-bar (<code class="inline-code">LSUIElement</code>) application with no Electron shell. First-run setup verifies your local model checksum and links directly to macOS Microphone and Accessibility settings.</p>
+          </li>
+          <li class="card">
+            <div class="card-head">
+              <h3>One-time ownership</h3>
+              <span class="tag tag-coral">Licensing</span>
+            </div>
+            <p>Pay once for a personal license or a 5-seat team pack instead of renting dictation every month. Offline Ed25519 license key verification keeps 0ttrVoice working without recurring license-server check-ins.</p>
+          </li>
+        </ul>
+      </section>
+
+      <hr class="ripple" aria-hidden="true">
+
+      <section class="section" id="workflow" aria-labelledby="workflow-heading">
+        <h2 id="workflow-heading">How It Works</h2>
+        <ol class="setup-steps">
+          <li><span>Open 0ttrVoice and grant macOS Microphone and Accessibility permissions through the guided first-run SwiftUI setup.</span></li>
+          <li><span>Verify your local speech model checksum on Apple Silicon so transcription runs offline with zero external audio traffic.</span></li>
+          <li><span>Place your cursor in any editor, terminal, browser, or email window, then hold <code class="inline-code">Right Option</code> and speak.</span></li>
+          <li><span>Release the key to transcribe locally and paste at your cursor while your prior clipboard stays intact.</span></li>
+        </ol>
+      </section>
+
+      <hr class="ripple" aria-hidden="true">
+
+      <section class="section" id="benchmarks" aria-labelledby="benchmarks-heading">
+        <h2 id="benchmarks-heading">Reproducible Apple Silicon Benchmarks</h2>
+        <div class="benchmark-card">
+          <p>
+            Every speed, accuracy, and memory statement for 0ttrVoice is grounded strictly in output from the headless <code class="inline-code">OtterVoiceBench</code> Swift CLI running on Apple Silicon against a 12-fixture <code class="inline-code">CC0-1.0</code> public-domain audio corpus covering developer prose, code identifiers, punctuation, and background room noise.
+          </p>
+          <div class="table-wrap">
+            <table class="bench-table">
+              <thead>
+                <tr>
+                  <th scope="col">Metric</th>
+                  <th scope="col">Measurement Method</th>
+                  <th scope="col">Published Result</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Cold-start time</td>
+                  <td><code class="inline-code">OtterVoiceBench</code> CLI on Apple Silicon</td>
+                  <td><span class="bench-status">Pending release-candidate run</span></td>
+                </tr>
+                <tr>
+                  <td>Transcription latency (p50 / p95)</td>
+                  <td>12-fixture <code class="inline-code">CC0-1.0</code> corpus (3 iterations)</td>
+                  <td><span class="bench-status">Pending release-candidate run</span></td>
+                </tr>
+                <tr>
+                  <td>Word Error Rate (WER)</td>
+                  <td>Normalized and verbatim scoring across all 12 fixtures</td>
+                  <td><span class="bench-status">Pending release-candidate run</span></td>
+                </tr>
+                <tr>
+                  <td>Peak physical RAM</td>
+                  <td>Sampled via <code class="inline-code">proc_pid_rusage</code> during benchmark run</td>
+                  <td><span class="bench-status">Pending release-candidate run</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            No estimated latency, accuracy, or memory numbers are published before the hardware-stamped Apple Silicon benchmark run finishes. Full JSON and Markdown benchmark reports will be linked here alongside the notarized macOS release.
+          </p>
+        </div>
+      </section>
+
+      <hr class="ripple" aria-hidden="true">
+
+      <section class="section" id="pricing" aria-labelledby="pricing-heading">
+        <h2 id="pricing-heading">One-Time Ownership</h2>
+        <ul class="pricing-grid">
+          <li class="price-card price-card-featured">
+            <div class="card-head">
+              <h3>Personal License</h3>
+              <span class="tag tag-cyan">Pay once</span>
+            </div>
+            <div class="price-figure">One-time purchase</div>
+            <p class="price-sub">Up to 2 personal Macs, zero monthly subscription</p>
+            <p>For individual developers, writers, and Mac users who want fast local dictation without recurring fees.</p>
+            <ul class="price-list">
+              <li>Notarized macOS 14+ Apple Silicon DMG</li>
+              <li>Offline Ed25519 license key (no phone-home check-ins)</li>
+              <li>100% local audio processing and clipboard-safe cursor paste</li>
+              <li>Early-buyer launch pricing announced to the release list first</li>
+            </ul>
+            <div class="price-cta">
+              <button type="button" class="btn btn-primary" data-select-license="Personal license (up to 2 Macs)">Notify me for Personal</button>
+            </div>
+          </li>
+
+          <li class="price-card">
+            <div class="card-head">
+              <h3>5-Seat Team Pack</h3>
+              <span class="tag tag-coral">Teams</span>
+            </div>
+            <div class="price-figure">One-time team pack</div>
+            <p class="price-sub">5 Apple Silicon Macs, single invoice</p>
+            <p>For engineering teams and studios that keep voice notes, code reviews, and internal prose strictly offline.</p>
+            <ul class="price-list">
+              <li>5 seats under one straightforward purchase</li>
+              <li>Zero cloud audio uploads for compliance-sensitive workflows</li>
+              <li>Offline Ed25519 license keys with zero account management</li>
+              <li>Direct email support from 0ttr</li>
+            </ul>
+            <div class="price-cta">
+              <button type="button" class="btn btn-secondary" data-select-license="5-seat team pack">Notify me for Team Pack</button>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <hr class="ripple" aria-hidden="true">
+
+      <section class="section" id="waitlist" aria-labelledby="waitlist-heading">
+        <h2 id="waitlist-heading">Release Notification Waitlist</h2>
+        <p class="waitlist-lead">
+          Checkout opens once Apple Developer notarization and the Apple Silicon benchmark pass complete. Leave your details below to receive one plain-text email when the notarized DMG is ready. No newsletter, no drip sequence, and no tracking pixels.
+        </p>
+
+        <div class="waitlist-layout">
+          <form
+            id="waitlist-form"
+            class="waitlist-form"
+            data-waitlist-endpoint=""
+            novalidate
+          >
+            <div class="field-grid">
+              <div class="field field-full">
+                <label for="waitlist-email">Email address</label>
+                <input
+                  id="waitlist-email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  placeholder="you@example.com"
+                >
+              </div>
+
+              <div class="field">
+                <label for="waitlist-mac">Mac hardware</label>
+                <select id="waitlist-mac" name="mac">
+                  <option value="Apple Silicon (M1, M2, M3, or M4)" selected>Apple Silicon (M1, M2, M3, or M4)</option>
+                  <option value="Intel Mac (notify if supported later)">Intel Mac (notify if supported later)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="waitlist-license">License interest</label>
+                <select id="waitlist-license" name="license">
+                  <option value="Personal license (up to 2 Macs)" selected>Personal license (up to 2 Macs)</option>
+                  <option value="5-seat team pack">5-seat team pack</option>
+                </select>
+              </div>
+
+              <div class="field field-full">
+                <label for="waitlist-workflow">Primary dictation workflow</label>
+                <select id="waitlist-workflow" name="workflow">
+                  <option value="Code, terminals, and prose" selected>Code, terminals, and prose</option>
+                  <option value="Writing, email, and chat">Writing, email, and chat</option>
+                  <option value="Notes and documentation">Notes and documentation</option>
+                  <option value="General daily Mac dictation">General daily Mac dictation</option>
+                </select>
+              </div>
+
+              <div class="hp-field" aria-hidden="true">
+                <label for="waitlist-website">Website</label>
+                <input id="waitlist-website" name="website" type="text" tabindex="-1" autocomplete="off">
+              </div>
+            </div>
+
+            <div class="waitlist-actions">
+              <button type="submit" id="waitlist-submit-btn" class="btn btn-primary">Open pre-filled waitlist email</button>
+              <a
+                id="waitlist-mailto-link"
+                class="btn btn-secondary"
+                href="mailto:hello@0ttr.com?subject=0ttrVoice%20Release%20Waitlist%20-%20Personal%20license%20(up%20to%202%20Macs)&amp;body=Product%3A%200ttrVoice%20(macOS%20Apple%20Silicon)%0AReply%20email%3A%20Send%20from%20this%20address%0AMac%20hardware%3A%20Apple%20Silicon%20(M1%2C%20M2%2C%20M3%2C%20or%20M4)%0ALicense%20interest%3A%20Personal%20license%20(up%20to%202%20Macs)%0APrimary%20workflow%3A%20Code%2C%20terminals%2C%20and%20prose%0ARequest%3A%20Notify%20me%20when%20the%20notarized%20macOS%20release%20opens."
+              >Direct mailto link</a>
+              <button type="button" id="waitlist-copy-btn" class="btn btn-secondary">Copy request</button>
+            </div>
+
+            <p id="waitlist-status" class="waitlist-status" role="status" aria-live="polite"></p>
+          </form>
+
+          <aside class="preview-card" aria-labelledby="waitlist-preview-heading">
+            <div class="card-head">
+              <h3 id="waitlist-preview-heading">Waitlist Request Preview</h3>
+              <span id="waitlist-mode-tag" class="tag tag-cyan">Direct email</span>
+            </div>
+            <p class="preview-note">Plain-text request sent to <code class="inline-code">hello@0ttr.com</code> or copied to your clipboard.</p>
+            <pre id="waitlist-preview" class="waitlist-preview">Product: 0ttrVoice (macOS Apple Silicon)
+Reply email: Send from this address
+Mac hardware: Apple Silicon (M1, M2, M3, or M4)
+License interest: Personal license (up to 2 Macs)
+Primary workflow: Code, terminals, and prose
+Request: Notify me when the notarized macOS release opens.</pre>
+            <p class="preview-direct">Direct inbox: <a href="mailto:hello@0ttr.com">hello@0ttr.com</a></p>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>0ttr, 2026</span>
+    </footer>
+  </div>
+
+  <script src="voice.js" defer></script>
+</body>
+</html>
