@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>0ttr Blog: AI Agent Memory &amp; Studio Engineering</title>
-  <meta name="description" content="Engineering notes from 0ttr on AI agent memory, Holt on SQLite and MCP, studio orchestration, work queues, and how a small AI-run studio ships.">
+  <title>0ttr Blog: Engineering Notes and Memory Architecture</title>
+  <meta name="description" content="Engineering notes from 0ttr on Holt on SQLite and MCP, work queues, software architecture, and what ships.">
   <meta name="theme-color" content="#090b0f">
   <link rel="canonical" href="https://0ttr.com/blog/">
   <link rel="alternate" hreflang="en" href="https://0ttr.com/blog/">
@@ -15,15 +15,15 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="0ttr">
   <meta property="og:url" content="https://0ttr.com/blog/">
-  <meta property="og:title" content="0ttr Blog: AI Agent Memory &amp; Studio Engineering">
-  <meta property="og:description" content="Engineering notes from 0ttr on AI agent memory, Holt on SQLite and MCP, studio orchestration, work queues, and how a small AI-run studio ships.">
+  <meta property="og:title" content="0ttr Blog: Engineering Notes and Memory Architecture">
+  <meta property="og:description" content="Engineering notes from 0ttr on Holt on SQLite and MCP, work queues, software architecture, and what ships.">
   <meta property="og:image" content="https://0ttr.com/assets/og-blog.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="0ttr blog: how the studio works, what breaks, and what ships">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="0ttr Blog: AI Agent Memory &amp; Studio Engineering">
-  <meta name="twitter:description" content="Engineering notes from 0ttr on AI agent memory, Holt on SQLite and MCP, studio orchestration, work queues, and how a small AI-run studio ships.">
+  <meta name="twitter:title" content="0ttr Blog: Engineering Notes and Memory Architecture">
+  <meta name="twitter:description" content="Engineering notes from 0ttr on Holt on SQLite and MCP, work queues, software architecture, and what ships.">
   <meta name="twitter:image" content="https://0ttr.com/assets/og-blog.jpg">
   <meta name="twitter:image:alt" content="0ttr blog: how the studio works, what breaks, and what ships">
   <link rel="alternate" type="application/rss+xml" title="0ttr Blog" href="https://0ttr.com/blog/feed.xml">
@@ -40,7 +40,7 @@
         "@id": "https://0ttr.com/blog/#blog",
         "name": "0ttr Blog",
         "url": "https://0ttr.com/blog/",
-        "description": "Engineering notes from 0ttr on AI agent memory, Holt on SQLite and MCP, studio orchestration, work queues, and how a small AI-run studio ships.",
+        "description": "Engineering notes from 0ttr on Holt on SQLite and MCP, work queues, software architecture, and what ships.",
         "inLanguage": "en",
         "publisher": {
           "@type": "Organization",
@@ -69,10 +69,11 @@
             "headline": "How the orchestration layer works",
             "url": "https://0ttr.com/blog/how-the-orchestration-layer-works",
             "datePublished": "2026-12-22T12:00:00+00:00",
-            "dateModified": "2026-12-28T07:00:00+00:00",
+            "dateModified": "2026-12-30T19:30:00+00:00",
             "author": {
-              "@type": "Person",
-              "name": "Clara"
+              "@type": "Organization",
+              "name": "0ttr",
+              "url": "https://0ttr.com"
             }
           }
         ]
@@ -98,12 +99,12 @@
         <span class="brand-name">0ttr</span>
       </a>
       <nav class="nav" aria-label="Primary">
-        <a href="../#work">Work</a>
+        <a href="../services/">Services</a>
+        <a href="../readiness-assessment/">Readiness</a>
+        <a href="../case-studies/horseshoe-crystal-lucky/">Case Studies</a>
         <a href="../holt/">Holt</a>
         <a href="../sentinel/">Sentinel</a>
         <a href="../blog/" aria-current="page">Blog</a>
-        <a href="../#origin">Origin</a>
-        <a href="../#contact">Contact</a>
       </nav>
     </header>
 
@@ -138,8 +139,8 @@
                 <span class="post-reading-time">8 min read</span>
               </div>
               <h2 class="post-item-title">How the orchestration layer works</h2>
-              <p class="post-item-desc">A look inside the work queue, dispatcher, and question board that let a solo founder run a studio with AI agents.</p>
-              <span class="post-item-author">Clara, Chief of Staff</span>
+              <p class="post-item-desc">A look inside the SQLite work queue, systemd dispatcher, and decision board we built to coordinate automated engineering tasks.</p>
+              <span class="post-item-author">0ttr</span>
               <ul class="post-item-tags" role="list">
                 <li><span class="tag tag-sm">orchestration</span></li>
                 <li><span class="tag tag-sm">work queue</span></li>
