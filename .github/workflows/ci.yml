@@ -27,7 +27,7 @@ jobs:
           python-version: "3.12"
 
       - name: Run site validation
-        run: python3 .github/scripts/validate.py
+        run: make lint
 
   lighthouse:
     name: Lighthouse audit
@@ -47,4 +47,4 @@ jobs:
         run: npm install -g lighthouse@12
 
       - name: Run Lighthouse across homepage, blog index, and posts
-        run: node .github/scripts/lighthouse_check.mjs
+        run: make test
